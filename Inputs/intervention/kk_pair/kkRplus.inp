@@ -1,0 +1,922 @@
+*Heading
+KK positive-only actuator test from AB before the first probe.
+*Restart, read, step=7, inc=4, end step
+*Step, name=ADJUST, nlgeom=NO, inc=1000000
+*Static
+0.25, 1., 1e-05, 0.25
+** 
+*Boundary, op=NEW
+_PickedSet2674, ENCASTRE
+*Boundary, op=NEW, fixed
+_Load-BOLT-1_blrn_, 1, 1
+_Load-BOLT-2_blrn_, 1, 1
+_Load-BOLT-3_blrn_, 1, 1
+_Load-BOLT-4_blrn_, 1, 1
+_Load-BOLT-5_blrn_, 1, 1
+_Load-BOLT-6_blrn_, 1, 1
+_Load-BOLT-7_blrn_, 1, 1
+_Load-BOLT-8_blrn_, 1, 1
+_Load-BOLT-9_blrn_, 1, 1
+_Load-BOLT-15_blrn_, 1, 1
+_Load-BOLT-16_blrn_, 1, 1
+_Load-BOLT-17_blrn_, 1, 1
+_Load-BOLT-18_blrn_, 1, 1
+_Load-BOLT-19_blrn_, 1, 1
+_Load-BOLT-21_blrn_, 1, 1
+_Load-BOLT-22_blrn_, 1, 1
+_Load-BOLT-23_blrn_, 1, 1
+_Load-BOLT-24_blrn_, 1, 1
+_Load-XGLS-1_blrn_, 1, 1
+_Load-XGLS-2_blrn_, 1, 1
+_Load-XGLS-3_blrn_, 1, 1
+_Load-XGLS-4_blrn_, 1, 1
+_Load-XGLS-5_blrn_, 1, 1
+_Load-XGLS-6_blrn_, 1, 1
+_Load-XGLS-7_blrn_, 1, 1
+_Load-XGLS-8_blrn_, 1, 1
+_Load-XGLS-9_blrn_, 1, 1
+_Load-XGLS-10_blrn_, 1, 1
+_Load-XGLS-11_blrn_, 1, 1
+_Load-XGLS-12_blrn_, 1, 1
+_Load-XGLS-13_blrn_, 1, 1
+_Load-XGLS-14_blrn_, 1, 1
+_Load-XGLS-15_blrn_, 1, 1
+_Load-XGLS-16_blrn_, 1, 1
+_Load-XGLS-17_blrn_, 1, 1
+_Load-XGLS-18_blrn_, 1, 1
+_Load-XGLS-19_blrn_, 1, 1
+_Load-XGLS-20_blrn_, 1, 1
+_Load-XGLS-21_blrn_, 1, 1
+_Load-XGLS-22_blrn_, 1, 1
+_Load-XGLS-23_blrn_, 1, 1
+_Load-XGLS-24_blrn_, 1, 1
+_Load-XGLS-25_blrn_, 1, 1
+_Load-XGLS-26_blrn_, 1, 1
+_Load-XGLS-27_blrn_, 1, 1
+_Load-XGLS-28_blrn_, 1, 1
+_Load-XGLS-29_blrn_, 1, 1
+_Load-XGLS-30_blrn_, 1, 1
+_Load-XGLS-31_blrn_, 1, 1
+_Load-XGLS-32_blrn_, 1, 1
+_Load-XGLS-33_blrn_, 1, 1
+_Load-XGLS-34_blrn_, 1, 1
+_Load-XGLS-35_blrn_, 1, 1
+_Load-XGLS-36_blrn_, 1, 1
+_Load-XGLS-37_blrn_, 1, 1
+_Load-XGLS-38_blrn_, 1, 1
+_Load-XGLS-39_blrn_, 1, 1
+_Load-XGLS-40_blrn_, 1, 1
+_Load-XGLS-41_blrn_, 1, 1
+_Load-XGLS-42_blrn_, 1, 1
+_Load-XGLS-43_blrn_, 1, 1
+_Load-XGLS-44_blrn_, 1, 1
+_Load-XGLS-45_blrn_, 1, 1
+_Load-XGLS-46_blrn_, 1, 1
+_Load-XGLS-47_blrn_, 1, 1
+_Load-XGLS-48_blrn_, 1, 1
+_Load-XGLS-49_blrn_, 1, 1
+_Load-XGLS-50_blrn_, 1, 1
+_Load-XGLS-51_blrn_, 1, 1
+_Load-XGLS-52_blrn_, 1, 1
+_Load-XGLS-53_blrn_, 1, 1
+_Load-XGLS-54_blrn_, 1, 1
+_Load-XGLS-55_blrn_, 1, 1
+_Load-XGLS-56_blrn_, 1, 1
+_Load-XGLS-57_blrn_, 1, 1
+_Load-XGLS-58_blrn_, 1, 1
+_Load-XGLS-59_blrn_, 1, 1
+_Load-XGLS-60_blrn_, 1, 1
+_Load-XGLS-61_blrn_, 1, 1
+_Load-XGLS-62_blrn_, 1, 1
+_Load-XGLS-63_blrn_, 1, 1
+_Load-XGLS-64_blrn_, 1, 1
+_Load-XGLS-65_blrn_, 1, 1
+_Load-XGLS-66_blrn_, 1, 1
+_Load-XGLS-67_blrn_, 1, 1
+_Load-XGLS-68_blrn_, 1, 1
+_Load-XGLS-69_blrn_, 1, 1
+_Load-XGLS-70_blrn_, 1, 1
+_Load-XGLS-71_blrn_, 1, 1
+_Load-XGLS-72_blrn_, 1, 1
+** LOADS
+** 
+** Name: TZ   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-1859770
+** Name: TZ-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-85285200
+_PickedSet2676, 5,75460400
+_PickedSet2676, 6,0
+** Name: TZ347-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-0
+_PickedSet2676, 5,-0
+_PickedSet2676, 6,0
+** Name: TZ347-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,0
+** Name: XG431   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,43595.5
+** Name: XG431-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-4653140
+_PickedSet2667, 5,1209880
+_PickedSet2667, 6,0
+** Name: XG431-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,0
+_PickedSet2667, 5,0
+_PickedSet2667, 6,0
+** Name: XG431-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,0
+** Name: XG433   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-40430.7
+** Name: XG433-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,1209820
+_PickedSet2669, 5,-4575200
+_PickedSet2669, 6,0
+** Name: XG433-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,0
+_PickedSet2669, 5,0
+_PickedSet2669, 6,0
+** Name: XG433-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,0
+** Name: XG446   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-22368
+** Name: XG446-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-4635390
+_PickedSet2671, 5,600001
+_PickedSet2671, 6,0
+** Name: XG446-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-0
+_PickedSet2671, 5,0
+_PickedSet2671, 6,0
+** Name: XG446-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,0
+** Name: XG452   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-22030.7
+** Name: XG452-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,4518280
+_PickedSet2673, 5,-642799
+_PickedSet2673, 6,0
+** Name: XG452-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,0
+_PickedSet2673, 5,0
+_PickedSet2673, 6,0
+** Name: XG452-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,0
+** 
+** OUTPUT REQUESTS
+** 
+*Cload, op=NEW
+_Load-BOLT-14_blrn_, 1, 557235.8125
+_Load-BOLT-20_blrn_, 1, 557240.375
+_Load-BOLT-11_blrn_, 1, 557225.5
+_Load-BOLT-10_blrn_, 1, 557215.75
+_Load-BOLT-12_blrn_, 1, 557237.5
+_Load-BOLT-13_blrn_, 1, 557237.125
+*Restart, write, overlay, frequency=1
+** 
+** FIELD OUTPUT: SOLID_AND_CONTACT
+** 
+*Output, field, op=NEW, frequency=1
+*Node Output
+RF, U
+*Element Output, elset=Assembly.FATIGUE_SUPPORT_STAGE3, directions=YES
+S, 
+*Contact Output
+CDISP, CSTATUS, CSTRESS, CFORCE, CNAREA
+** 
+** FIELD OUTPUT: MAIN_BOLT_SECTION
+** 
+*Element Output, elset=MAIN_BOLTS_ALL, directions=YES
+SF, 
+** 
+** FIELD OUTPUT: SIDE_BOLT_SECTION
+** 
+*Element Output, elset=SIDE_BOLTS_ALL, directions=YES
+SF, 
+** 
+** HISTORY OUTPUT: ENERGY
+** 
+*Output, field, number interval=1, time marks=NO
+*Element Output, directions=YES
+S
+*Output, history
+*Energy Output
+ALLFD, ALLIE, ALLSE, ALLWK, ALLKE, ALLVD, ALLSD, ALLKL, ALLJD, ALLCCE, ALLCCEN, ALLCCET, ALLCCDW, ETOTAL, ALLAE, ALLCCSD
+** Native contact-pair resultants for force/moment balance.
+*Output, history, frequency=1
+*Contact Output, main=FLS, secondary=FLX
+CFN, CFS, CFT, CMN, CMS, CMT, CAREA
+*End Step
+*Step, name=LOCK, nlgeom=NO, inc=1000000
+*Static
+1., 1., 1e-05, 1.
+** 
+*Boundary, op=NEW
+_PickedSet2674, ENCASTRE
+*Boundary, op=NEW, fixed
+_Load-BOLT-1_blrn_, 1, 1
+_Load-BOLT-2_blrn_, 1, 1
+_Load-BOLT-3_blrn_, 1, 1
+_Load-BOLT-4_blrn_, 1, 1
+_Load-BOLT-5_blrn_, 1, 1
+_Load-BOLT-6_blrn_, 1, 1
+_Load-BOLT-7_blrn_, 1, 1
+_Load-BOLT-8_blrn_, 1, 1
+_Load-BOLT-9_blrn_, 1, 1
+_Load-BOLT-10_blrn_, 1, 1
+_Load-BOLT-11_blrn_, 1, 1
+_Load-BOLT-12_blrn_, 1, 1
+_Load-BOLT-13_blrn_, 1, 1
+_Load-BOLT-14_blrn_, 1, 1
+_Load-BOLT-15_blrn_, 1, 1
+_Load-BOLT-16_blrn_, 1, 1
+_Load-BOLT-17_blrn_, 1, 1
+_Load-BOLT-18_blrn_, 1, 1
+_Load-BOLT-19_blrn_, 1, 1
+_Load-BOLT-20_blrn_, 1, 1
+_Load-BOLT-21_blrn_, 1, 1
+_Load-BOLT-22_blrn_, 1, 1
+_Load-BOLT-23_blrn_, 1, 1
+_Load-BOLT-24_blrn_, 1, 1
+_Load-XGLS-1_blrn_, 1, 1
+_Load-XGLS-2_blrn_, 1, 1
+_Load-XGLS-3_blrn_, 1, 1
+_Load-XGLS-4_blrn_, 1, 1
+_Load-XGLS-5_blrn_, 1, 1
+_Load-XGLS-6_blrn_, 1, 1
+_Load-XGLS-7_blrn_, 1, 1
+_Load-XGLS-8_blrn_, 1, 1
+_Load-XGLS-9_blrn_, 1, 1
+_Load-XGLS-10_blrn_, 1, 1
+_Load-XGLS-11_blrn_, 1, 1
+_Load-XGLS-12_blrn_, 1, 1
+_Load-XGLS-13_blrn_, 1, 1
+_Load-XGLS-14_blrn_, 1, 1
+_Load-XGLS-15_blrn_, 1, 1
+_Load-XGLS-16_blrn_, 1, 1
+_Load-XGLS-17_blrn_, 1, 1
+_Load-XGLS-18_blrn_, 1, 1
+_Load-XGLS-19_blrn_, 1, 1
+_Load-XGLS-20_blrn_, 1, 1
+_Load-XGLS-21_blrn_, 1, 1
+_Load-XGLS-22_blrn_, 1, 1
+_Load-XGLS-23_blrn_, 1, 1
+_Load-XGLS-24_blrn_, 1, 1
+_Load-XGLS-25_blrn_, 1, 1
+_Load-XGLS-26_blrn_, 1, 1
+_Load-XGLS-27_blrn_, 1, 1
+_Load-XGLS-28_blrn_, 1, 1
+_Load-XGLS-29_blrn_, 1, 1
+_Load-XGLS-30_blrn_, 1, 1
+_Load-XGLS-31_blrn_, 1, 1
+_Load-XGLS-32_blrn_, 1, 1
+_Load-XGLS-33_blrn_, 1, 1
+_Load-XGLS-34_blrn_, 1, 1
+_Load-XGLS-35_blrn_, 1, 1
+_Load-XGLS-36_blrn_, 1, 1
+_Load-XGLS-37_blrn_, 1, 1
+_Load-XGLS-38_blrn_, 1, 1
+_Load-XGLS-39_blrn_, 1, 1
+_Load-XGLS-40_blrn_, 1, 1
+_Load-XGLS-41_blrn_, 1, 1
+_Load-XGLS-42_blrn_, 1, 1
+_Load-XGLS-43_blrn_, 1, 1
+_Load-XGLS-44_blrn_, 1, 1
+_Load-XGLS-45_blrn_, 1, 1
+_Load-XGLS-46_blrn_, 1, 1
+_Load-XGLS-47_blrn_, 1, 1
+_Load-XGLS-48_blrn_, 1, 1
+_Load-XGLS-49_blrn_, 1, 1
+_Load-XGLS-50_blrn_, 1, 1
+_Load-XGLS-51_blrn_, 1, 1
+_Load-XGLS-52_blrn_, 1, 1
+_Load-XGLS-53_blrn_, 1, 1
+_Load-XGLS-54_blrn_, 1, 1
+_Load-XGLS-55_blrn_, 1, 1
+_Load-XGLS-56_blrn_, 1, 1
+_Load-XGLS-57_blrn_, 1, 1
+_Load-XGLS-58_blrn_, 1, 1
+_Load-XGLS-59_blrn_, 1, 1
+_Load-XGLS-60_blrn_, 1, 1
+_Load-XGLS-61_blrn_, 1, 1
+_Load-XGLS-62_blrn_, 1, 1
+_Load-XGLS-63_blrn_, 1, 1
+_Load-XGLS-64_blrn_, 1, 1
+_Load-XGLS-65_blrn_, 1, 1
+_Load-XGLS-66_blrn_, 1, 1
+_Load-XGLS-67_blrn_, 1, 1
+_Load-XGLS-68_blrn_, 1, 1
+_Load-XGLS-69_blrn_, 1, 1
+_Load-XGLS-70_blrn_, 1, 1
+_Load-XGLS-71_blrn_, 1, 1
+_Load-XGLS-72_blrn_, 1, 1
+** LOADS
+** 
+** Name: TZ   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-1859770
+** Name: TZ-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-85285200
+_PickedSet2676, 5,75460400
+_PickedSet2676, 6,0
+** Name: TZ347-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-0
+_PickedSet2676, 5,-0
+_PickedSet2676, 6,0
+** Name: TZ347-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,0
+** Name: XG431   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,43595.5
+** Name: XG431-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-4653140
+_PickedSet2667, 5,1209880
+_PickedSet2667, 6,0
+** Name: XG431-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,0
+_PickedSet2667, 5,0
+_PickedSet2667, 6,0
+** Name: XG431-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,0
+** Name: XG433   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-40430.7
+** Name: XG433-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,1209820
+_PickedSet2669, 5,-4575200
+_PickedSet2669, 6,0
+** Name: XG433-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,0
+_PickedSet2669, 5,0
+_PickedSet2669, 6,0
+** Name: XG433-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,0
+** Name: XG446   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-22368
+** Name: XG446-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-4635390
+_PickedSet2671, 5,600001
+_PickedSet2671, 6,0
+** Name: XG446-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-0
+_PickedSet2671, 5,0
+_PickedSet2671, 6,0
+** Name: XG446-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,0
+** Name: XG452   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-22030.7
+** Name: XG452-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,4518280
+_PickedSet2673, 5,-642799
+_PickedSet2673, 6,0
+** Name: XG452-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,0
+_PickedSet2673, 5,0
+_PickedSet2673, 6,0
+** Name: XG452-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,0
+** 
+** OUTPUT REQUESTS
+** 
+*Restart, write, overlay, frequency=1
+** 
+** FIELD OUTPUT: SOLID_AND_CONTACT
+** 
+*Output, field, op=NEW, frequency=1
+*Node Output
+RF, U
+*Element Output, elset=Assembly.FATIGUE_SUPPORT_STAGE3, directions=YES
+S, 
+*Contact Output
+CDISP, CSTATUS, CSTRESS, CFORCE, CNAREA
+** 
+** FIELD OUTPUT: MAIN_BOLT_SECTION
+** 
+*Element Output, elset=MAIN_BOLTS_ALL, directions=YES
+SF, 
+** 
+** FIELD OUTPUT: SIDE_BOLT_SECTION
+** 
+*Element Output, elset=SIDE_BOLTS_ALL, directions=YES
+SF, 
+** 
+** HISTORY OUTPUT: ENERGY
+** 
+*Output, field, number interval=1, time marks=NO
+*Element Output, directions=YES
+S
+*Output, history
+*Energy Output
+ALLFD, ALLIE, ALLSE, ALLWK, ALLKE, ALLVD, ALLSD, ALLKL, ALLJD, ALLCCE, ALLCCEN, ALLCCET, ALLCCDW, ETOTAL, ALLAE, ALLCCSD
+** Native contact-pair resultants for force/moment balance.
+*Output, history, frequency=1
+*Contact Output, main=FLS, secondary=FLX
+CFN, CFS, CFT, CMN, CMS, CMT, CAREA
+*End Step
+*Step, name=TEST1_04, nlgeom=NO, inc=1000000
+*Static
+0.5, 1., 1e-05, 0.5
+** 
+** LOADS
+** 
+** Name: TZ   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-1859770
+** Name: TZ-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-85285200
+_PickedSet2676, 5,75460400
+_PickedSet2676, 6,0
+** Name: TZ347-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-11974100
+_PickedSet2676, 5,-9551800
+_PickedSet2676, 6,0
+** Name: TZ347-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,334566
+** Name: XG431   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,43595.5
+** Name: XG431-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-4653140
+_PickedSet2667, 5,1209880
+_PickedSet2667, 6,0
+** Name: XG431-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,146070
+_PickedSet2667, 5,103400
+_PickedSet2667, 6,0
+** Name: XG431-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,14362.5
+** Name: XG433   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-40430.7
+** Name: XG433-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,1209820
+_PickedSet2669, 5,-4575200
+_PickedSet2669, 6,0
+** Name: XG433-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,106620
+_PickedSet2669, 5,313140
+_PickedSet2669, 6,0
+** Name: XG433-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,8297.8
+** Name: XG446   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-22368
+** Name: XG446-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-4635390
+_PickedSet2671, 5,600001
+_PickedSet2671, 6,0
+** Name: XG446-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-149085
+_PickedSet2671, 5,123510
+_PickedSet2671, 6,0
+** Name: XG446-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,19714
+** Name: XG452   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-22030.7
+** Name: XG452-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,4518280
+_PickedSet2673, 5,-642799
+_PickedSet2673, 6,0
+** Name: XG452-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,278935
+_PickedSet2673, 5,88585
+_PickedSet2673, 6,0
+** Name: XG452-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,2567.3
+** 
+** OUTPUT REQUESTS
+** 
+*Restart, write, overlay, frequency=1
+** 
+** FIELD OUTPUT: SOLID_AND_CONTACT
+** 
+*Output, field, op=NEW, frequency=1
+*Node Output
+RF, U
+*Element Output, elset=Assembly.FATIGUE_SUPPORT_STAGE3, directions=YES
+S, 
+*Contact Output
+CDISP, CSTATUS, CSTRESS, CFORCE, CNAREA
+** 
+** FIELD OUTPUT: MAIN_BOLT_SECTION
+** 
+*Element Output, elset=MAIN_BOLTS_ALL, directions=YES
+SF, 
+** 
+** FIELD OUTPUT: SIDE_BOLT_SECTION
+** 
+*Element Output, elset=SIDE_BOLTS_ALL, directions=YES
+SF, 
+** 
+** HISTORY OUTPUT: ENERGY
+** 
+*Output, field, number interval=1, time marks=NO
+*Element Output, directions=YES
+S
+*Output, history
+*Energy Output
+ALLFD, ALLIE, ALLSE, ALLWK, ALLKE, ALLVD, ALLSD, ALLKL, ALLJD, ALLCCE, ALLCCEN, ALLCCET, ALLCCDW, ETOTAL, ALLAE, ALLCCSD
+** Native contact-pair resultants for force/moment balance.
+*Output, history, frequency=1
+*Contact Output, main=FLS, secondary=FLX
+CFN, CFS, CFT, CMN, CMS, CMT, CAREA
+*End Step
+*Step, name=TEST1_05, nlgeom=NO, inc=1000000
+*Static
+0.25, 1., 1e-05, 0.25
+** 
+** LOADS
+** 
+** Name: TZ   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-1859770
+** Name: TZ-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-85285200
+_PickedSet2676, 5,75460400
+_PickedSet2676, 6,0
+** Name: TZ347-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,11974100
+_PickedSet2676, 5,9551800
+_PickedSet2676, 6,0
+** Name: TZ347-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-334566
+** Name: XG431   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,43595.5
+** Name: XG431-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-4653140
+_PickedSet2667, 5,1209880
+_PickedSet2667, 6,0
+** Name: XG431-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-146070
+_PickedSet2667, 5,-103400
+_PickedSet2667, 6,0
+** Name: XG431-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,-14362.5
+** Name: XG433   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-40430.7
+** Name: XG433-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,1209820
+_PickedSet2669, 5,-4575200
+_PickedSet2669, 6,0
+** Name: XG433-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,-106620
+_PickedSet2669, 5,-313140
+_PickedSet2669, 6,0
+** Name: XG433-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-8297.8
+** Name: XG446   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-22368
+** Name: XG446-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-4635390
+_PickedSet2671, 5,600001
+_PickedSet2671, 6,0
+** Name: XG446-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,149085
+_PickedSet2671, 5,-123510
+_PickedSet2671, 6,0
+** Name: XG446-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-19714
+** Name: XG452   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-22030.7
+** Name: XG452-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,4518280
+_PickedSet2673, 5,-642799
+_PickedSet2673, 6,0
+** Name: XG452-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,-278935
+_PickedSet2673, 5,-88585
+_PickedSet2673, 6,0
+** Name: XG452-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-2567.3
+** 
+** OUTPUT REQUESTS
+** 
+*Restart, write, overlay, frequency=1
+** 
+** FIELD OUTPUT: SOLID_AND_CONTACT
+** 
+*Output, field, op=NEW, frequency=1
+*Node Output
+RF, U
+*Element Output, elset=Assembly.FATIGUE_SUPPORT_STAGE3, directions=YES
+S, 
+*Contact Output
+CDISP, CSTATUS, CSTRESS, CFORCE, CNAREA
+** 
+** FIELD OUTPUT: MAIN_BOLT_SECTION
+** 
+*Element Output, elset=MAIN_BOLTS_ALL, directions=YES
+SF, 
+** 
+** FIELD OUTPUT: SIDE_BOLT_SECTION
+** 
+*Element Output, elset=SIDE_BOLTS_ALL, directions=YES
+SF, 
+** 
+** HISTORY OUTPUT: ENERGY
+** 
+*Output, field, number interval=1, time marks=NO
+*Element Output, directions=YES
+S
+*Output, history
+*Energy Output
+ALLFD, ALLIE, ALLSE, ALLWK, ALLKE, ALLVD, ALLSD, ALLKL, ALLJD, ALLCCE, ALLCCEN, ALLCCET, ALLCCDW, ETOTAL, ALLAE, ALLCCSD
+** Native contact-pair resultants for force/moment balance.
+*Output, history, frequency=1
+*Contact Output, main=FLS, secondary=FLX
+CFN, CFS, CFT, CMN, CMS, CMT, CAREA
+*End Step
+*Step, name=TEST1_06, nlgeom=NO, inc=1000000
+*Static
+0.5, 1., 1e-05, 0.5
+** 
+** LOADS
+** 
+** Name: TZ   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,-1859770
+** Name: TZ-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-85285200
+_PickedSet2676, 5,75460400
+_PickedSet2676, 6,0
+** Name: TZ347-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2676, 4,-0
+_PickedSet2676, 5,-0
+_PickedSet2676, 6,0
+** Name: TZ347-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2675, 1,0
+_PickedSet2675, 2,0
+_PickedSet2675, 3,0
+** Name: XG431   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,43595.5
+** Name: XG431-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,-4653140
+_PickedSet2667, 5,1209880
+_PickedSet2667, 6,0
+** Name: XG431-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2667, 4,0
+_PickedSet2667, 5,0
+_PickedSet2667, 6,0
+** Name: XG431-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2666, 1,0
+_PickedSet2666, 2,0
+_PickedSet2666, 3,0
+** Name: XG433   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,-40430.7
+** Name: XG433-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,1209820
+_PickedSet2669, 5,-4575200
+_PickedSet2669, 6,0
+** Name: XG433-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2669, 4,0
+_PickedSet2669, 5,0
+_PickedSet2669, 6,0
+** Name: XG433-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2668, 1,0
+_PickedSet2668, 2,0
+_PickedSet2668, 3,0
+** Name: XG446   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,-22368
+** Name: XG446-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-4635390
+_PickedSet2671, 5,600001
+_PickedSet2671, 6,0
+** Name: XG446-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2671, 4,-0
+_PickedSet2671, 5,0
+_PickedSet2671, 6,0
+** Name: XG446-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2670, 1,0
+_PickedSet2670, 2,0
+_PickedSet2670, 3,0
+** Name: XG452   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,-22030.7
+** Name: XG452-M   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,4518280
+_PickedSet2673, 5,-642799
+_PickedSet2673, 6,0
+** Name: XG452-M-fatigue   Type: Moment
+*Cload, op=NEW
+_PickedSet2673, 4,0
+_PickedSet2673, 5,0
+_PickedSet2673, 6,0
+** Name: XG452-fatigue   Type: Concentrated force
+*Cload, op=NEW
+_PickedSet2672, 1,0
+_PickedSet2672, 2,0
+_PickedSet2672, 3,0
+** 
+** OUTPUT REQUESTS
+** 
+*Restart, write, overlay, frequency=1
+** 
+** FIELD OUTPUT: SOLID_AND_CONTACT
+** 
+*Output, field, op=NEW, frequency=1
+*Node Output
+RF, U
+*Element Output, elset=Assembly.FATIGUE_SUPPORT_STAGE3, directions=YES
+S, 
+*Contact Output
+CDISP, CSTATUS, CSTRESS, CFORCE, CNAREA
+** 
+** FIELD OUTPUT: MAIN_BOLT_SECTION
+** 
+*Element Output, elset=MAIN_BOLTS_ALL, directions=YES
+SF, 
+** 
+** FIELD OUTPUT: SIDE_BOLT_SECTION
+** 
+*Element Output, elset=SIDE_BOLTS_ALL, directions=YES
+SF, 
+** 
+** HISTORY OUTPUT: ENERGY
+** 
+*Output, field, number interval=1, time marks=NO
+*Element Output, directions=YES
+S
+*Output, history
+*Energy Output
+ALLFD, ALLIE, ALLSE, ALLWK, ALLKE, ALLVD, ALLSD, ALLKL, ALLJD, ALLCCE, ALLCCEN, ALLCCET, ALLCCDW, ETOTAL, ALLAE, ALLCCSD
+** Native contact-pair resultants for force/moment balance.
+*Output, history, frequency=1
+*Contact Output, main=FLS, secondary=FLX
+CFN, CFS, CFT, CMN, CMS, CMT, CAREA
+*End Step

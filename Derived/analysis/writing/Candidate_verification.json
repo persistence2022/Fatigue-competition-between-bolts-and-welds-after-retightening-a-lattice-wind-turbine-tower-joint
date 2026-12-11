@@ -1,0 +1,28 @@
+{
+  "distinct_field_cases": 1344,
+  "action_bounds": 32256,
+  "guaranteed_cases": 0,
+  "runner_up_values": [
+    1.0
+  ],
+  "maximum_scaled_difference": 4.884981308350689e-15,
+  "qualifying_candidate_counts": {
+    "('W225', 'U', 4)": 22,
+    "('W225', 'W45', 4)": 9,
+    "('L0', 'H0', 3)": 8,
+    "('L1', 'H1', 3)": 8
+  },
+  "raw_field_sha256": {
+    "main_EC3": "92b40f98e91307be120bc65e2bfa1dd6fe0c238e2672915c5c88f365972f860b",
+    "main_F1": "2ff00fc65f5054c8fe37ad050b52184f6ca9e1ad08a69b4d588a57da1972ac6b",
+    "main_W3": "7dc673c257ff504479ae9a6892dc65e9e25f973dc07787c1ce7537a81eba0fa1",
+    "side_EC3": "01ff9a76dc92e3e06c5aee684ca958f2deefa4c4d30dc1b6d80598cdcf9779fd",
+    "side_F1": "120ccf63cc064828500685a3b261ba448df15052759f6b62dd5a9dea31d74852",
+    "side_W3": "ff688e64bce2350ad4317dac14bbc2d984534f2ecf9c7eee0915c30f336d215c",
+    "weld_DNV_sector": "1ce522f1d2a5599b2072584af14fde3de7d2a1e6cff255fa2630baa43a4bee08",
+    "weld_DNV_normal": "6b1aa773d99874fcf2f7db8eefe5ef8a48647f2167111b0c0d79b77fb917a545",
+    "weld_IIW_sector": "4d08765e332af946d657c977ea028e8f90d0f67bbfa08a92f4ac10514851471f",
+    "weld_IIW_normal": "755128085cc4ed45027fc3fdfac9c76dc39e553b9a46362e77f02463bc450664"
+  },
+  "opportunity_table_sha256": "078fd4895832c7f646ea5ca72f914ab6703314ae65f0f7d062265651d12f40f3"
+}

@@ -1,0 +1,27 @@
+{
+  "design": "Exploratory full KK analysis of positive-only retightening from the first return in AB.",
+  "parent": "kkAB at Step 7 increment 4, the first return to q=0 before either common probe",
+  "held": "Existing kkAB TEST1_04 through TEST1_06, no intervening hold steps",
+  "Rplus": "At unchanged external loads replace six locked pretension reference constraints by six positive target axial forces from the uniform Step-4 baseline. Retain 90 other locked lengths. Re-lock all 96 at current lengths in LOCK and remove temporary force commands. Replay the held probe input verbatim.",
+  "selected": [
+    "main_03",
+    "main_04",
+    "main_05",
+    "main_19",
+    "main_20",
+    "main_21"
+  ],
+  "nominal_adjust_increments": 4,
+  "nominal_lock_increments": 1,
+  "probe_q": [
+    0,
+    0.25,
+    -0.25,
+    0
+  ],
+  "max_delta_q": 0.125,
+  "outputs": "Signed force change and deviation from the uniform reference for all 96 bolts. Contact normal, opening and tangential fields. Fixed-direction axial-bending and DNV in-plane stress ranges, within-identity signed change, separate peak ratio and optimizer switching. Separate adjustment transients from the external probe range.",
+  "check": "Read exact restart index in solver logs. Both jobs finish, all six force commands are positive and no other pretension actuator commanded, locked 96 constraints before cyclic force input. Check final target mismatch separately from LOCK response. Match measured common q at output states. One nominal probe, no life calibration. Report residual, force balance, warning register and potential confounding cross-arm state deviations.",
+  "tolerance": "Target tracking warning at 0.1% of each target force. Contact force history relative mismatch <1e-5. Matched q tolerance 1e-8. Absolute field cross-computation tolerance 1e-8 MPa. Numerical consistency criteria only, no physical error or acceptance budget.",
+  "scope": "Applied load from software is a prescribed coordinated actuator command with retained length at lock. No independent 18-strong-bolt force control, no torque sequence, no nut or shank rotation, no replacement, no erasure of prior damage, no simulated steady state or operation cost."
+}

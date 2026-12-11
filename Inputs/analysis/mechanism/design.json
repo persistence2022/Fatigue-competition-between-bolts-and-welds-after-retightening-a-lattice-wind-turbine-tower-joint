@@ -1,0 +1,49 @@
+{
+  "comparison": "Exploratory comparison specified after inspection of the initial group horizons.",
+  "target": "main_04",
+  "goal_ratio": 1.1,
+  "primary_ages": [
+    43500,
+    44000
+  ],
+  "local_ages": [
+    44526,
+    44527,
+    44528,
+    44529,
+    44532
+  ],
+  "resistance": [
+    "W3",
+    "F1",
+    "EC3"
+  ],
+  "weld": [
+    "DNV_normal",
+    "DNV_sector"
+  ],
+  "arm": [
+    "H",
+    "R",
+    "R_replay"
+  ],
+  "omit_order": [
+    "all_retained",
+    "omit_side",
+    "omit_weld",
+    "omit_side_and_weld"
+  ],
+  "scale_definition": "Positive multiplier of prospective constant pointwise damage rates after the observed prefix. Secondary histories repeat the saved R waveform. Changing multipliers or omitting detail groups is a diagnostic exclusion.",
+  "tests": [
+    "Explicit pointwise first-limit calculation independently reproduces four horizons and exclusion gains.",
+    "At each finite critical group multiplier evaluate a perturbed rate on both sides using all original points, a known permissive multiplier for the other group, and a strict 1.10 threshold.",
+    "Check threshold for removal of a fraction of prior target damage by scalar bisection through the pointwise survival comparison.",
+    "Counterfactual comparisons retain the same arm, prior exposure, measured prefix, angle registration and selected material points on both sides."
+  ],
+  "tolerance": {
+    "horizon_relative": 1e-09,
+    "ratio_absolute": 1e-09,
+    "critical_fraction_absolute": 1e-09
+  },
+  "output": "Group limits, clearance, exclusion and threshold tables."
+}

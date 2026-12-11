@@ -1,0 +1,58 @@
+{
+  "scope": "Archived KK flange geometry and stress fields drive a reduced, distributed one-direction Jenkins spring slider model. This is not a full KK restart or a new physical observation.",
+  "design": "Exploratory reduced contact calculation.",
+  "parent": "W225 weak sector centred at 225 degrees and U uniform reference",
+  "branches": [
+    "H carried weak state",
+    "Rplus weak 6 main bolts set to uniform F=0.6 target via sector normal load increment, 18 higher commands held",
+    "I all terminal pressures prescribed by archived uniform run with carried slider memory",
+    "ResetR same pressure as Rplus with erased frictional state"
+  ],
+  "histories": [
+    [
+      0,
+      5,
+      -5,
+      0
+    ],
+    [
+      0,
+      -5,
+      5,
+      0
+    ]
+  ],
+  "probes": [
+    [
+      0,
+      0.5,
+      -0.5,
+      0
+    ],
+    [
+      0,
+      3,
+      -3,
+      0
+    ]
+  ],
+  "cycles": 3,
+  "pressure": "FLX tributary area and archived CPRESS on a single-valued piecewise linear envelope. q+ virgin loading and q- descending branch, q0 Step-4. Identical rule for both antecedents and probes. Scales are diagnostic.",
+  "normal_transfer": "Rplus incremental normal force uses six positive Step-4 axial force differences from H to uniform, distributed within respective nearest-bolt sectors in proportion to H initial pressure. Pressure increment is held fixed through the probe. I uses uniform pressure envelope.",
+  "drive": "For every FLX node take the magnitude of the CSHEAR vector difference between q+5 and q-5 in weak run divided by 10. Use as scalar elastic trial stress slope at gain 1, with gains 0.5, 2 and false-memory control 0. Local direction is a secant approximation, not an inferred stick stiffness.",
+  "initial": "Start both antecedents at same Step-4 projected traction clamped into admissible interval. End force and pressure are imposed identically across each paired history. No unloading during intervention. ResetR zeroes the traction at q=0 as an auxiliary numerical control.",
+  "mu": [
+    0.3,
+    0.2,
+    0.4
+  ],
+  "refinement_splits": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "primary": "For each branch use maximum over common q in first probe of tributary area weighted RMS difference of incremental scalar shear traction relative to probe start, MPa. Also report absolute traction discrepancy, per-cycle ranges and field residuals. Compare start of cycles 2 and 3 to separate persistent and transient state.",
+  "acceptance": "Numerical consistency requires active-set bounds within 1e-9 MPa, identical-history and reset incremental differences <1e-10 MPa, refined common-knot stresses within 1e-9 MPa, independent solver comparison within 1e-4 MPa for scalar benchmark. A positive value exceeding 1e-8 MPa and ten times numerical residual only supports a conditional mechanical counterexample. Physical H1 needs noise and axial-mismatch bounds, independent KK runs and external observations.",
+  "model_check": "Check normal-force quadrature against archived FLX totals at sampled knots and force addition at baseline. Test sensitivity to field knot density and loading origin. Reversal and amplitudes are synthetic. No extrapolation to bolt or weld damage or service benefit."
+}

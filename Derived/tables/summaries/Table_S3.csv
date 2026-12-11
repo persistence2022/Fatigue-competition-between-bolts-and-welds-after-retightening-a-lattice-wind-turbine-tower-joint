@@ -1,0 +1,7 @@
+prior,future,target,reports,unobserved,target_only,best_at_most_one,all_observed,competitor_instead_of_target,requires_multiple
+W225,U,04,3456,0,715,715,715,0,0
+W225,W225,04,3456,432,1493,1771,2407,278,636
+L0,H0,03,3456,0,243,243,243,0,0
+L1,H1,03,3456,0,249,249,249,0,0
+L0,L0,03,3456,432,1500,1629,2409,129,780
+L1,L1,03,3456,432,1460,1593,2380,133,787

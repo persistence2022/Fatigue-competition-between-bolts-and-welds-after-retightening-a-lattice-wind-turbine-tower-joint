@@ -1,0 +1,65 @@
+[
+  {
+    "step": "HIST_01",
+    "leg": 1,
+    "q_start": 0.0,
+    "q_end": 0.5,
+    "nominal_increments": 4
+  },
+  {
+    "step": "HIST_02",
+    "leg": 2,
+    "q_start": 0.5,
+    "q_end": -0.5,
+    "nominal_increments": 8
+  },
+  {
+    "step": "HIST_03",
+    "leg": 3,
+    "q_start": -0.5,
+    "q_end": 0,
+    "nominal_increments": 4
+  },
+  {
+    "step": "TEST1_04",
+    "leg": 4,
+    "q_start": 0,
+    "q_end": 0.25,
+    "nominal_increments": 2
+  },
+  {
+    "step": "TEST1_05",
+    "leg": 5,
+    "q_start": 0.25,
+    "q_end": -0.25,
+    "nominal_increments": 4
+  },
+  {
+    "step": "TEST1_06",
+    "leg": 6,
+    "q_start": -0.25,
+    "q_end": 0,
+    "nominal_increments": 2
+  },
+  {
+    "step": "TEST2_07",
+    "leg": 7,
+    "q_start": 0,
+    "q_end": 0.25,
+    "nominal_increments": 2
+  },
+  {
+    "step": "TEST2_08",
+    "leg": 8,
+    "q_start": 0.25,
+    "q_end": -0.25,
+    "nominal_increments": 4
+  },
+  {
+    "step": "TEST2_09",
+    "leg": 9,
+    "q_start": -0.25,
+    "q_end": 0,
+    "nominal_increments": 2
+  }
+]

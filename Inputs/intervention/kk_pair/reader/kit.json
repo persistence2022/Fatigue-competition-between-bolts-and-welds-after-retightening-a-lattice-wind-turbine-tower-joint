@@ -1,0 +1,57 @@
+{
+  "full_geometry_sha256": "c892257c49c81b7817fe71ad87b40ad70daa7cbb511c2683a1ce03f6747057d6",
+  "portable_geometry_gz_sha256": "f0a013ca852dacb9ea35bb01ad91a84cb9fba3f5d6186a4eaef964a9bdfca9f3",
+  "meshes": [
+    {
+      "instance": "XG0913-1-RAD-2-RAD-2",
+      "n_requested": 962,
+      "full_elements": 41484,
+      "retained_elements": 1310,
+      "original_sha256": "47def078ce2afe430b0776d64c819e75ab9fc6467395c7a382e496b654916ff3",
+      "portable_sha256": "1767ce2b679e11de899f0765f5fe8b2d365f285af04720e3fd943f16f0f2ea19"
+    },
+    {
+      "instance": "XG0913-1-RAD-2-1",
+      "n_requested": 962,
+      "full_elements": 41484,
+      "retained_elements": 1310,
+      "original_sha256": "c65b2489a30d8c8205d8c1c5fe89b75af5a57c5b7212f33a0e263d5636d1d701",
+      "portable_sha256": "1767ce2b679e11de899f0765f5fe8b2d365f285af04720e3fd943f16f0f2ea19"
+    },
+    {
+      "instance": "XG0913-1-RAD-2",
+      "n_requested": 962,
+      "full_elements": 41484,
+      "retained_elements": 1310,
+      "original_sha256": "e0966ba4af65cde5e3a799cc3b4763f3b90fbb748f5f53e5a33a06eafd545818",
+      "portable_sha256": "1767ce2b679e11de899f0765f5fe8b2d365f285af04720e3fd943f16f0f2ea19"
+    },
+    {
+      "instance": "XG0913-1",
+      "n_requested": 962,
+      "full_elements": 41484,
+      "retained_elements": 1310,
+      "original_sha256": "510ea9913ce1018920b1818a5b21756c5f6dcd53c122e78a6aceacca4a3bdbf8",
+      "portable_sha256": "1767ce2b679e11de899f0765f5fe8b2d365f285af04720e3fd943f16f0f2ea19"
+    },
+    {
+      "instance": "TZ0913-2-RAD-2",
+      "n_requested": 332,
+      "full_elements": 111921,
+      "retained_elements": 494,
+      "original_sha256": "8520e9df25592999f95b195255efe1412911c6b71f9b62b7440b3c95ccb57d59",
+      "portable_sha256": "90feb833e081ba93e242e40fd2e70fd8a26d2e0403708df1d27c52cd5ab9bfd6"
+    },
+    {
+      "instance": "TZ0913-2",
+      "n_requested": 320,
+      "full_elements": 111921,
+      "retained_elements": 458,
+      "original_sha256": "a4c6e5135a32262c2e0ce79c2eb644f0d800b2938c91d9918262907742acf72e",
+      "portable_sha256": "790849b0d8afe53debe8014533a4cc46fef30a473542c7a68a2d7bab7357b551"
+    }
+  ],
+  "reader_original_sha256": "1493a2176fe5867fab25bf4850bd7d5fa09da7c478d7d3b3e3700b752b7a730c",
+  "reader_source_sha256": "df4d087bd9ba8f8e2949897eda026937c32f590a283d6f864298102e5df175d3",
+  "priority": "use identical DNV sampling and all adjacent elements of every required exterior node"
+}

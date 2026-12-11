@@ -1,0 +1,7 @@
+H_error_MPa,R_error_MPa,change_error_MPa,operation_error_MPa,held_peak_followup_error_MPa,group,force_max_error_N,pressure_max_error_MPa
+0,0,0,0,0,main,0,2.66453525910038e-15
+0,0,0,0,0,selected,0,2.66453525910038e-15
+0,0,0,0,0,retained_main,0,2.66453525910038e-15
+0,0,0,0,0,side,0,2.66453525910038e-15
+0,0,1.4210854715202e-14,0,0,weld,0,2.66453525910038e-15
+0,0,0,0,0,weld_normal,0,2.66453525910038e-15

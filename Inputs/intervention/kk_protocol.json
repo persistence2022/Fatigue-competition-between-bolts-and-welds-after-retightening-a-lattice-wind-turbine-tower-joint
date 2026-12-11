@@ -1,0 +1,25 @@
+{
+  "design": "Two short paths start at the same terminal W225 state at step 4, increment 11. All 96 pretension lengths remain locked.",
+  "histories": {
+    "AB": [
+      0.5,
+      -0.5,
+      0
+    ],
+    "BA": [
+      -0.5,
+      0.5,
+      0
+    ]
+  },
+  "probe": [
+    0.25,
+    -0.25,
+    0
+  ],
+  "repeat": 2,
+  "max_delta_q": 0.125,
+  "comment": "The multiplier interpolates the 60 nodal force and moment entries between the zero and positive five states. The two probes on each path assess drift. The reduced contact model uses a separate range of plus and minus five.",
+  "requirements": "Pair exact common vertices and common increments where available. Compare all 96 axial forces, pressure, absolute and relative-to-start tangential tractions on FLX, nominal section stresses and DNV hot-spot stresses. Exclude missing values when computing the opening measure. Use a common sector geometry. Account for numerical and force mismatch when interpreting the contrasts.",
+  "resource": "Serial analyses with eight CPU threads, one GPU and a 32 GB memory limit per job."
+}

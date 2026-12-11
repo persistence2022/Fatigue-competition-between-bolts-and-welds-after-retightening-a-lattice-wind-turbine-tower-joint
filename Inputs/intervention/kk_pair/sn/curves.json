@@ -1,0 +1,191 @@
+{
+  "weld": {
+    "source_id": "DNVGL-RP-C203 April2016 Table2-1 air D; characteristic conditional block comparison",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0.2,
+    "lower_range_MPa": [
+      52.63,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      12.164,
+      15.606
+    ],
+    "cutoff_MPa": 0,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "main_W3": {
+    "source_id": "main_W3",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      17.882440677015964,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      10.757524078472338,
+      13.262873464120563
+    ],
+    "cutoff_MPa": 0.0,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "main_F1": {
+    "source_id": "main_F1",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      31.296394990083996,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      11.486524078472337,
+      14.477873464120563
+    ],
+    "cutoff_MPa": 0.0,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "main_EC3": {
+    "source_id": "main_EC3",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      32.75618679983518,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      11.244850021680094,
+      14.275436699909477
+    ],
+    "cutoff_MPa": 17.992327183731806,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "side_W3": {
+    "source_id": "side_W3",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      20.64886387728536,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      10.944932183384788,
+      13.575220305641313
+    ],
+    "cutoff_MPa": 0.0,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "side_F1": {
+    "source_id": "side_F1",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      36.13796414437971,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      11.673932183384787,
+      14.790220305641313
+    ],
+    "cutoff_MPa": 0.0,
+    "mean_model": "none",
+    "damage_limit": 1
+  },
+  "side_EC3": {
+    "source_id": "side_EC3",
+    "stress_unit": "MPa",
+    "input_measure": "range",
+    "resistance_basis": "characteristic",
+    "gamma_M": 1,
+    "gamma_F": 1,
+    "gamma_n": 1,
+    "thickness_mm": 25,
+    "reference_thickness_mm": 25,
+    "thickness_exponent": 0,
+    "lower_range_MPa": [
+      36.84031498640387,
+      0
+    ],
+    "slopes": [
+      3,
+      5
+    ],
+    "log10A": [
+      11.397940008672037,
+      14.530586678229383
+    ],
+    "cutoff_MPa": 20.23565822351617,
+    "mean_model": "none",
+    "damage_limit": 1
+  }
+}

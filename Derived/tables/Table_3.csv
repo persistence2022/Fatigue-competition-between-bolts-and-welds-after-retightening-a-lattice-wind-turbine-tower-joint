@@ -1,0 +1,15 @@
+﻿Prior blocks,Weld stress,100(R/H−1),C/R,100(C/H−1),R status
+"43,500",Normal,0.0037,1.0000,0.0037,Survives
+"43,500",Sector,0.0300,1.0000,0.0300,Survives
+"44,000",Normal,0.0037,1.0000,0.0037,Survives
+"44,000",Sector,0.0300,1.0000,0.0300,Survives
+"44,527",Normal,−7.6713,1.0831,0.0037,Survives
+"44,527",Sector,0.0300,1.0000,0.0300,Survives
+"44,528",Normal,−55.2287,2.2337,0.0037,Survives
+"44,528",Sector,−25.9072,1.3501,0.0300,Survives
+"44,529",Normal,ND,ND,0.0037,Initial limit
+"44,529",Sector,ND,ND,0.0300,Initial limit
+"44,530",Normal,ND,ND,32.4809,Initial limit
+"44,530",Sector,ND,ND,0.0300,Initial limit
+"44,531",Normal,ND,ND,249.7587,Initial limit
+"44,531",Sector,ND,ND,111.3955,Initial limit

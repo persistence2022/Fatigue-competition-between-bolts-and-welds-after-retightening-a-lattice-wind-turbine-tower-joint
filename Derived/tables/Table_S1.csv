@@ -1,0 +1,43 @@
+﻿Curve,Prior blocks,DNV,100(R/H−1),C/R,100(C/H−1),Status of R
+W3,"43,500",Normal,0.0037,1.0000,0.0037,Survives
+W3,"43,500",Sector,0.0300,1.0000,0.0300,Survives
+W3,"44,000",Normal,0.0037,1.0000,0.0037,Survives
+W3,"44,000",Sector,0.0300,1.0000,0.0300,Survives
+W3,"44,526",Normal,0.0037,1.0000,0.0037,Survives
+W3,"44,526",Sector,0.0300,1.0000,0.0300,Survives
+W3,"44,527",Normal,−7.6713,1.0831,0.0037,Survives
+W3,"44,527",Sector,0.0300,1.0000,0.0300,Survives
+W3,"44,528",Normal,−55.2287,2.2337,0.0037,Survives
+W3,"44,528",Sector,−25.9072,1.3501,0.0300,Survives
+W3,"44,529",Normal,ND,ND,0.0037,Initial limit
+W3,"44,529",Sector,ND,ND,0.0300,Initial limit
+W3,"44,532",Normal,ND,ND,ND,Prior limit
+W3,"44,532",Sector,ND,ND,ND,Prior limit
+F1,"43,500",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"43,500",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,000",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,000",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,526",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,526",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,527",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,527",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,528",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,528",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,529",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,529",Sector,0.0300,1.0000,0.0300,Survives
+F1,"44,532",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+F1,"44,532",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"43,500",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"43,500",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,000",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,000",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,526",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,526",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,527",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,527",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,528",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,528",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,529",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,529",Sector,0.0300,1.0000,0.0300,Survives
+EC3,"44,532",Normal,−1.3021×10⁻⁵,1.0000,−1.3021×10⁻⁵,Survives
+EC3,"44,532",Sector,0.0300,1.0000,0.0300,Survives

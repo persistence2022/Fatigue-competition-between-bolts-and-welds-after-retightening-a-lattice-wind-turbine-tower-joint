@@ -1,0 +1,10 @@
+-r requirements.txt
+pypdf
+pypdfium2
+reportlab
+
+python-pptx
+PyMuPDF
+lxml
+XlsxWriter
+Pillow
