@@ -25,13 +25,13 @@ def table_two():
           for v in sorted(selected,key=lambda s:(float(s['n']),float(s['radius'])))]
     publish('Table_2',['Prior blocks','Half-width (°)','Best lower ratio','Best upper ratio'],rows)
 
-def percent_change(value):
+def relative_change(value):
     if not value:
         return 'ND'
-    change = (Decimal(value) - 1) * 100
+    change = Decimal(value) - 1
     if not change:
         return '0.0000'
-    if abs(change) < Decimal('0.0001'):
+    if abs(change) < Decimal('0.01'):
         mantissa, exponent = format(change, '.4E').split('E')
         powers = str.maketrans('-0123456789', '⁻⁰¹²³⁴⁵⁶⁷⁸⁹')
         return mantissa.replace('-', '−') + '×10' + str(int(exponent)).translate(powers)
@@ -39,9 +39,9 @@ def percent_change(value):
 
 def horizon_values(row):
     ratio = row['clear_over_adjusted']
-    return [percent_change(row['adjusted_over_held']),
+    return [relative_change(row['adjusted_over_held']),
             format(Decimal(ratio), '.4f') if ratio else 'ND',
-            percent_change(row['adjusted_clear_over_held'])]
+            relative_change(row['adjusted_clear_over_held'])]
 
 def horizons():
     fields=['adjusted_over_held','clear_over_adjusted','adjusted_clear_over_held']
@@ -65,7 +65,7 @@ def horizons():
             compact.append([format(int(v['prior_blocks']),','),v['weld'].removeprefix('DNV_').capitalize(),
                             *horizon_values(v),'Initial limit'])
     assert len(compact)==14 and sum(r.count('ND') for r in all_rows)==10 and sum(r.count('ND') for r in compact)==12
-    headings=['100(R/H−1)','C/R','100(C/H−1)']
+    headings=['R/H−1','C/R','C/H−1']
     publish('Table_3',['Prior blocks','Weld stress',*headings,'R status'],compact)
     publish('Table_S1',['Curve','Prior blocks','DNV',*headings,'Status of R'],all_rows)
 

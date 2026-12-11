@@ -116,8 +116,8 @@ results/target_by_support.csv,Exposure and competing detail results,4 to 5 and S
 results/threshold.csv,Exposure and competing detail results,4 to 5 and S3,Figure 7 | Figure 8 | Figure S7,410e1fa617ba2e94fc84c2c2155b3cbe6b022ced1ca6975730d898fb24bba7a9,Derived/results/threshold.csv
 results/uncertainty.csv,Exposure and competing detail results,4 to 5 and S3,Figure 7 | Figure 8 | Figure S7,eb4faf825f9eadce68ca19606646a156a9bac12ba1612cd451cc9deb305ccf4f,Derived/results/uncertainty.csv
 tables/Table_2.csv,Display table or full precision summary,5,Table 2,e1550e2f4c5d96d46804eb094c3686d1411d5bbcb44c4dffe8f3ed31ed81a9b6,Derived/tables/Table_2.csv
-tables/Table_3.csv,Display table or full precision summary,6,Table 3,e5b6b2fdb1a9f96d17e0db220e679a965e0c81f2e3a725eeb5cce3cbb1477f83,Derived/tables/Table_3.csv
-tables/Table_S1.csv,Display table or full precision summary,S4,Table S1,f11e7f7f9e6b39abd488aea22122befc2e404d4ab096c508c27f25ae0142c275,Derived/tables/Table_S1.csv
+tables/Table_3.csv,Display table or full precision summary,6,Table 3,006635b85faa0453d90cd652ddb986d5c359eb7b7bcd12974a378f885af246c5,Derived/tables/Table_3.csv
+tables/Table_S1.csv,Display table or full precision summary,S4,Table S1,2dc123a8a77fe215d4c7281c8c287a4cc3ce44ee0046a86772812a33dc02efbe,Derived/tables/Table_S1.csv
 tables/Table_S2.csv,Display table or full precision summary,S4,Table S2,57e1206013cfd61f4d313ce31106aee605fbcb03f5ab67315cea08c9e266b98f,Derived/tables/Table_S2.csv
 tables/Table_S3.csv,Display table or full precision summary,S5,Table S3,a950832967c33d8af002baf9e027b46b161b01770264dad8f148e920a70e4454,Derived/tables/Table_S3.csv
 tables/summaries/Table_S2.csv,Display table or full precision summary,S4,,2f7559da5498b3679fc5c3edcdc97664e7d8a4478dd1bf560d00b84383042c10,Derived/tables/summaries/Table_S2.csv
