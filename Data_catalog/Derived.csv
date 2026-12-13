@@ -10,6 +10,8 @@ analysis/target_selection/action_bounds.csv,Attainable gains and decision losses
 analysis/target_selection/angular_witnesses.csv,Attainable gains and decision losses,7 and S5,Figure 11 | Figure 12 | Figure 13,f4c592b0689a37b084d2f435a8d7800380f5f162c3d75737679ade3dba5debf5,Derived/analysis/target_selection/angular_witnesses.csv
 analysis/target_selection/target_opportunity.csv,Attainable gains and decision losses,7 and S5,Figure 11 | Figure 12 | Figure 13,078fd4895832c7f646ea5ca72f914ab6703314ae65f0f7d062265651d12f40f3,Derived/analysis/target_selection/target_opportunity.csv
 analysis/writing/Candidate_verification.json,Candidate bounds and membership,7 and S5,,38620cee824c12d7f3f9a49f15e2f3add7e50de467cfa07a37086dfae211f62b,Derived/analysis/writing/Candidate_verification.json
+analysis/writing/Common_bounds.csv,Attainable gains and limiting gains over alternative sets of reference actions,6 and S4,Table 4,81ed8e6b430bc6078297d4a2439aa6cc1a6fb38160a7675d09ea4ebadc595bdf,Derived/analysis/writing/Common_bounds.csv
+analysis/writing/Common_segments.csv,Active points and binding actions on exposure intervals,6 and S4,Table 4,acac2bfa54223b47594509638eec94ef5a7d6638f584ddfc83544eaa82b8b2b3,Derived/analysis/writing/Common_segments.csv
 analysis/writing/Distinct_field_candidate_bounds.csv,Candidate bounds and membership,7 and S5,Figure 11 | Figure 12 | Figure 13,dd52fd2e6ec60051d5999acc5fb08bb86c705c6c252c304f4fd16c7af438ccd4,Derived/analysis/writing/Distinct_field_candidate_bounds.csv
 analysis/writing/Exposure_inputs_sha256.json,"Matched histories, intervals and input fingerprints",6 and S4,,4d798a99630427b721aae8edd9e002356875efaff0457075168149ee2c5e194b,Derived/analysis/writing/Exposure_inputs_sha256.json
 analysis/writing/Exposure_windows.csv,"Matched histories, intervals and input fingerprints",6 and S4,Figure 9 | Figure 10 | Table S2,5ffb55c0d3d222a1146870fedf5b9738a2f4dbc95a13aa693d28acd04bde7e5e,Derived/analysis/writing/Exposure_windows.csv
@@ -41,6 +43,7 @@ intervention/kk_pair/sampling_check.csv,"Coupled contact, section forces or stre
 intervention/kk_pair/sn/channel_summary.csv,Computed damage or matched response,6 and S4,Figure 9 | Figure 10,dc21a057f8f9a38c3cce0428130c028c292ebe62b9615b9c1e9bb97e194308a6,Derived/intervention/kk_pair/sn/channel_summary.csv
 intervention/kk_pair/sn/fig12_gain.csv,Computed damage or matched response,6 and S4,Figure 9 | Figure 10,a35ab38006b26113fb30b8aeb63e2c27933a6605c0d31d77c331714c873191c6,Derived/intervention/kk_pair/sn/fig12_gain.csv
 intervention/kk_pair/sn/fixed_summary.csv,Computed damage or matched response,6 and S4,,11a0b93f6ab83c70b0e03e68af22d8dc68bb99786891a4e412d5cfed3f7c67d8,Derived/intervention/kk_pair/sn/fixed_summary.csv
+intervention/kk_pair/sn/held_increments.csv,Checks of the repeat damage increment at unchanged preload,6 and S4,Table 4,fe46a70f967c9e3bf61333bd4301a140cd57423ab906f35ec9c9e22921d971b3,Derived/intervention/kk_pair/sn/held_increments.csv
 intervention/kk_pair/sn/kernel_check.csv,Computed damage or matched response,6 and S4,,e4fab57764cb4a5f5194975361fa647b24374f48a685bfde52ca75df5a116c27,Derived/intervention/kk_pair/sn/kernel_check.csv
 intervention/kk_pair/sn/main_EC3_damage_f64.bin,Computed damage or matched response,6 and S4,Figure 1 | Table 3 | Table S1 | Table S2,004b7a4a70eba23a3dbc4b8b6e5d921167b52edae47f9d71e7bc0e6f36103e73,Derived/intervention/kk_pair/sn/main_EC3_damage_f64.bin
 intervention/kk_pair/sn/main_EC3_stream_f64.bin,Computed damage or matched response,6 and S4,Table S2,0d0cd2d57d836dec5999160be7109867c7249cc9f3a1cc159a860e23784a7525,Derived/intervention/kk_pair/sn/main_EC3_stream_f64.bin
@@ -117,6 +120,7 @@ results/threshold.csv,Exposure and competing detail results,4 to 5 and S3,Figure
 results/uncertainty.csv,Exposure and competing detail results,4 to 5 and S3,Figure 7 | Figure 8 | Figure S7,eb4faf825f9eadce68ca19606646a156a9bac12ba1612cd451cc9deb305ccf4f,Derived/results/uncertainty.csv
 tables/Table_2.csv,Display table or full precision summary,5,Table 2,e1550e2f4c5d96d46804eb094c3686d1411d5bbcb44c4dffe8f3ed31ed81a9b6,Derived/tables/Table_2.csv
 tables/Table_3.csv,Display table or full precision summary,6,Table 3,006635b85faa0453d90cd652ddb986d5c359eb7b7bcd12974a378f885af246c5,Derived/tables/Table_3.csv
+tables/Table_4.csv,Display values for the change in the binding reference action,6 and S4,Table 4,5c791055a7d48813ee5509a23f0cf2ecae6a0320d3fe626cac252023d50857ff,Derived/tables/Table_4.csv
 tables/Table_S1.csv,Display table or full precision summary,S4,Table S1,2dc123a8a77fe215d4c7281c8c287a4cc3ce44ee0046a86772812a33dc02efbe,Derived/tables/Table_S1.csv
 tables/Table_S2.csv,Display table or full precision summary,S4,Table S2,57e1206013cfd61f4d313ce31106aee605fbcb03f5ab67315cea08c9e266b98f,Derived/tables/Table_S2.csv
 tables/Table_S3.csv,Display table or full precision summary,S5,Table S3,a950832967c33d8af002baf9e027b46b161b01770264dad8f148e920a70e4454,Derived/tables/Table_S3.csv

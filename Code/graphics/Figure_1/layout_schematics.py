@@ -147,10 +147,13 @@ for row in bolts:
  weak=row['weak_sector']=='True'
  circle(x,y,5.2,blue if weak else white,blue if weak else muted,1.4)
 txt(288,117,112,'W225',23,blue,True)
-txt(294,144,100,'preload',19.8,ink)
+txt(285,144,118,'Preload (kN)',19.1,ink)
 txt(12,232,91,'11.7 m',20,muted,True)
 txt(92,232,150,'KK joint',21,ink,True)
-txt(245,232,198,'Six weak bolts',21,blue,True)
+circle(257,246,5.2,blue,blue,1.4)
+txt(269,232,69,'279.3',19.7,blue,True,1)
+circle(346,246,5.2,white,muted,1.4)
+txt(358,232,83,'651.7',19.7,muted,True,1)
 circle(23,284,6.2,blue)
 txt(36,269,123,'24 main bolts',19.5,blue,True,1)
 shape('rect',176,278,12,12,orange)
@@ -210,12 +213,13 @@ for i,(col,lab)in enumerate([(blue,'Prior'),(slate,'Future')]):
     x,y=ps[k]
     if i:shape('diamond',x-4.1,y-4.1,8.2,8.2,white,col,1.8)
     else:circle(x,y,3.8,col,white,.6)
-x=17
+x=12
 for col,label,shift in [(blue,'Prior',0),(slate,'Future',1)]:
- if not shift:circle(x+8,621,6,col)
- else:shape('diamond',x+1,614,14,14,white,col,2.1)
- txt(x+22,606,70,label,19.5,col,True,1);x+=84
-txt(186,606,259,'Material azimuth',20,ink,True)
+ line(x,621,x+31,621,col,2.8,0,bool(shift))
+ if not shift:circle(x+15.5,621,5.3,col)
+ else:shape('diamond',x+9,614.5,13,13,white,col,2.1)
+ txt(x+36,606,67,label,19.5,col,True,1);x+=89
+txt(207,606,239,'Material azimuth',20,ink,True)
 txt(12,642,430,'One of 144 shifts per bolt across ten sections',19.6,ink)
 group('D   Competing horizons')
 title(474,331,1065,'d','First fatigue limit and intervention gain')
@@ -246,7 +250,7 @@ line(l,t,l,b,muted,1.4);line(l,b,r,b,muted,1.4)
 for k in [0,50]:
  y=b-k/50*(b-t);txt(4,y-15,53,str(k)+'%',18.5,muted,False,3)
 y=b-10/50*(b-t)
-line(l,y,r,y,slate,1.9,0,True);txt(62,y-32,62,'10%',19,slate,True)
+line(l,y,r,y,slate,1.9,0,True);txt(64,y-33,87,'10% gain',18.5,slate,True)
 pts=[(l+(u+180)/360*(r-l),b-v/50*(b-t))for u,v in zip(phi,values)]
 path('Normal assessment at 43500 blocks',pts,blue,3.4)
 for k in range(0,144,12):circle(*pts[k],3.1,white,blue,1.65)

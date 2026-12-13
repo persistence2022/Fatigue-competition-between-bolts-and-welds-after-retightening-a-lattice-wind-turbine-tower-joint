@@ -69,6 +69,25 @@ def horizons():
     publish('Table_3',['Prior blocks','Weld stress',*headings,'R status'],compact)
     publish('Table_S1',['Curve','Prior blocks','DNV',*headings,'Status of R'],all_rows)
 
+
+def common_bounds():
+    bounds=records('analysis/writing/Common_bounds.csv')
+    spans=records('analysis/writing/Common_segments.csv')
+    lines=[]
+    for b in bounds:
+        if b['bolt']!='W3' or b['reference_set']!='HR':
+            continue
+        selected=[s for s in spans if all(s[k]==b[k] for k in ('bolt','weld','counting','reference_set'))]
+        assert len(selected)==3 and [s['reference'] for s in selected]==['R','R','H']
+        assert 'main_04' in selected[1]['reference_point']
+        assert b['attained']=='True' and selected[2]['start']==b['bound_exposure']
+        points=[selected[1]['start'],selected[2]['start'],b['common_end_exclusive']]
+        gain=Decimal(b['gain_supremum_percent'])*10000
+        lines.append([b['weld'].removeprefix('DNV_').capitalize(),b['counting'].capitalize(),
+                      *[format(Decimal(x),',.4f') for x in points],format(gain,'.4f')])
+    assert len(lines)==4
+    publish('Table_4',['Weld stress','Counting','Switch','Crossover','End of R','Gain (ppm)'],lines)
+
 def intervals_and_reports():
     subprocess.run([sys.executable,'-B',str(base/'summarise_supplement.py')],cwd=base,check=True)
     intervals=records('tables/summaries/Table_S2.csv')
@@ -89,4 +108,5 @@ if __name__=='__main__':
         raise SystemExit('Run with Python assertions enabled')
     table_two()
     horizons()
+    common_bounds()
     intervals_and_reports()

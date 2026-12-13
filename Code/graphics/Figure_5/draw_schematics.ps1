@@ -30,7 +30,16 @@ function Close-OwnedPresentation($owner,$presentation) {
 $types=@{rect=1;oval=9;diamond=4;triangle=7;rightTriangle=8}
 $draw=@(1,5)
 if($Figure -ne 'all'){$draw=@([int]$Figure)}
+$ppExecutable=(Get-Item -LiteralPath 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\POWERPNT.EXE' -ErrorAction SilentlyContinue)
+if($ppExecutable -and !(Get-Process -Name POWERPNT -ErrorAction SilentlyContinue)){
+ $app=$ppExecutable.GetValue('').Trim('"')
+ if((Test-Path -LiteralPath $app) -and ([IO.Path]::GetFileName($app) -eq 'POWERPNT.EXE') -and ((Get-Item -LiteralPath $app).VersionInfo.CompanyName -eq 'Microsoft Corporation')){
+  $office=Start-Process -FilePath $app -ArgumentList '/AUTOMATION' -WindowStyle Hidden -PassThru
+  [void]$office.WaitForInputIdle(12000)
+ }
+}
 $pp=New-Object -ComObject PowerPoint.Application
+if($pp.Name -ne 'Microsoft PowerPoint'){throw 'Microsoft PowerPoint is required'}
 if($pp.Name -ne 'Microsoft PowerPoint'){ throw 'PowerPoint unavailable'}
 foreach ($j in $draw){
  $name='Figure_'+$j
@@ -98,6 +107,8 @@ foreach ($j in $draw){
     $bundle.Name=$g.name
    }
   }
+  $notes=$slide.NotesPage.Shapes.Placeholders.Item(2).TextFrame.TextRange
+  $notes.Text='Section 4 relates prior damage to the subsequent stress range at each material point. The diagrams compare coincident and separated peaks. Panels (b) and (d) show event order at fixed future rates. Line lengths represent relative event order and carry no numerical scale.'
   $pres.SaveAs(($dest+'.pptx'),24)
   Close-OwnedPresentation $pp $pres
   $pres=$null

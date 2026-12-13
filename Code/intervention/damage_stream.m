@@ -7,7 +7,7 @@ F=tab('kkAB_frames');J=tab('kkRplus_frames');B=tab('kkAB_beam_keys');
 W=readtable(fullfile(s,'weld_stations.csv'),'TextType','string');assert(isequal(tab('kkAB_weld_keys').hotspot,W.hotspot));
 i=find(F.step=="HIST_03"&F.time==1);j=find(J.step=="LOCK"&J.time==1);assert(i==16&&j==5);
 hs=i:i+8;rs=j:j+8;
-meta={};ver=[];
+meta={};ver=[];recent={};
 for pop=["main","side","weld_DNV_normal","weld_DNV_sector"]
     if ismember(pop,["main","side"])
         labels=pop+["_EC3","_F1","_W3"];cc=cell(1,3);
@@ -39,6 +39,21 @@ for pop=["main","side","weld_DNV_normal","weld_DNV_sector"]
             end
         end
     end
+
+    hinc=cell(1,2);
+    for count=3:4
+        hinc{count-2}=fatigue.fastHistoryDamage(repmat(h,count,1),cc,th);
+    end
+    for k=1:numel(labels)
+        v2=D{6}(:,k)-D{5}(:,k);
+        v3=hinc{1}(:,k)-D{6}(:,k);
+        v4=hinc{2}(:,k)-hinc{1}(:,k);
+        assert(all(isfinite([v2;v3;v4])) && min([v2;v3;v4])>=0)
+        d23=max(abs(v2-v3));
+        d34=max(abs(v3-v4));
+        recent(end+1,:)={char(labels(k)),length(v2),max(v2),max(v3),max(v4),d23,d34};
+        fprintf('held %s %d %.16g %.16g %.16g\n',char(labels(k)),length(v2),max(v3),d23,d34)
+    end
     for k=1:numel(labels)
         chan=labels(k);fid=fopen(fullfile(s,chan+"_old_to_native_i32.bin"),'rb','ieee-le');ix=fread(fid,inf,'int32')+1;fclose(fid);
         assert(numel(ix)==size(h,2)&&isequal(sort(ix),(1:length(ix))'));
@@ -51,6 +66,7 @@ for pop=["main","side","weld_DNV_normal","weld_DNV_sector"]
         meta(end+1,:)={char(chan),numel(ix),max(d2),max(d3),max(abs(d2-d3)),max(abs(d4-d3)),max(abs(diffH))};
     end
 end
+writetable(cell2table(recent,'VariableNames',{'channel','points','increment_2_peak','increment_3_peak','increment_4_peak','max_difference_23','max_difference_34'}),fullfile(s,'held_increments.csv'));
 T=cell2table(meta,'VariableNames',{'channel','keys','delta_two_peak','delta_three_peak','max_abs_delta_two_minus_three','max_abs_delta_four_minus_three','max_abs_H_actual_two_minus_replay_two'});writetable(T,fullfile(s,'stream_summary.csv'));disp(T);
 writetable(array2table(ver,'VariableNames',{'record','native_point','curve_in_group','scalar','batched','absolute_error'}),fullfile(s,'stream_kernel_check.csv'));
 fprintf('MATLAB %s. Checked %d kernel cases\\n',version,height(ver));

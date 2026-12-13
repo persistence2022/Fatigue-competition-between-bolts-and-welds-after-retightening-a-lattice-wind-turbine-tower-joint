@@ -108,8 +108,10 @@ p=ring_map(np.array([left,top]));w=2*rad*scale
 item(MSO_SHAPE.RECTANGLE,'C','detail window',*p,w,w,None,blue,2.6)
 vec('C','detail leader',p[0],p[1]+w,p[0]-26,p[1]+w+20,blue,1.65)
 txt('C','window label',p[0]-145,p[1]+w+7,111,26,'Bolt 04',19.8,blue,True,3)
-point('C','bolt key',324,351,5.2)
-txt('C','bolt legend',337,336,156,29,'Retightened bolt',18.7,blue,True)
+point('C','bolt key',166,488,5.5)
+txt('C','bolt legend',179,473,149,29,'Retightened (6)',18.8,blue,True)
+item(MSO_SHAPE.OVAL,'C','other bolt key',160.8,512.8,10.4,10.4,white,muted,1.2)
+txt('C','other bolt legend',179,503,149,29,'Other bolts (18)',18.8,muted,True)
 vec('C','scale',384,623,384+250*scale,623,ink,2.1)
 for q in [384,384+250*scale]:vec('C','scale cap',q,619,q,627,ink,1.4)
 txt('C','scale label',350,630,118,25,'250 mm',18.6,ink,False,2)
@@ -145,7 +147,7 @@ pd.DataFrame(rows,columns=['element','side','n1','n2','n3','n4','face_mean_chang
 item(MSO_SHAPE.RECTANGLE,'D','window extent',x0,y0,dim,dim,None,blue,1.65)
 p=cmap(center4);txt('D','bolt index',p[0]-19,p[1]-13,38,25,'04',20,blue,True,2)
 txt('D','colour key',822,364,174,29,'Pressure change',20.3,ink,True)
-txt('D','unit',822,392,163,27,'(MPa)',19.3,ink)
+txt('D','unit',822,392,173,27,'R+ minus H (MPa)',18.7,ink)
 by=438.;step=24.
 for k,col in enumerate(pal):
  item(MSO_SHAPE.RECTANGLE,'D','class '+str(k),839,by+(5-k)*step,31,step,col,col,.35)
@@ -153,6 +155,9 @@ for k in range(7):
  yy=by+(6-k)*step
  vec('D','legend tick',870,yy,876,yy,ink,1.15)
  txt('D','colour value '+str(k),885,yy-12,52,25,str(k*3),18.6,ink)
+item(MSO_SHAPE.RECTANGLE,'D','outside contact surface',831,615,18,18,white,muted,1.1)
+txt('D','outside contact key',856,598,141,26,'Outside contact',18.5,ink)
+txt('D','outside surface key',856,622,134,26,'surface',18.5,ink)
 bx=658.;by=649.
 vec('D','scale',bx,by,bx+50*zoom,by,ink,2)
 for q in [bx,bx+50*zoom]:vec('D','scale cap',q,by-4,q,by+4,ink,1.4)

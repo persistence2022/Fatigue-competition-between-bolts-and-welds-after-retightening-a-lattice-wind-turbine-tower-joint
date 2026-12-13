@@ -11,7 +11,7 @@ WRITING_RESULTS = (
     'Table_S1.csv', 'Exposure_windows.csv', 'Exposure_windows.json',
     'Exposure_inputs_sha256.json', 'Distinct_field_candidate_bounds.csv',
     'Registration_strata.csv', 'Candidate_verification.json',
-    'Net_windows.csv', 'Net_horizons.csv',
+    'Net_windows.csv', 'Net_horizons.csv', 'Common_bounds.csv', 'Common_segments.csv',
 )
 
 def execute(script, *options):
@@ -25,7 +25,7 @@ def main():
     parser.add_argument('--figures', action='store_true',
                         help='Also redraw the ten supplementary figures in MATLAB.')
     parser.add_argument('--tables', action='store_true',
-                        help='Generate the five numerical display tables after verification.')
+                        help='Generate the six numerical display tables after verification.')
     options = parser.parse_args()
     if not __debug__:
         parser.error('Use Python with assertions enabled.')
@@ -36,6 +36,7 @@ def main():
         scratch = Path(scratch_name)
         execute(WRITING / 'matched_horizons.py', ROOT, scratch)
         execute(WRITING / 'net_horizons.py', ROOT, scratch)
+        execute(WRITING / 'common_bounds.py', ROOT, scratch)
         execute(WRITING / 'run_supplement.py', '--inputs', ROOT, '--output', scratch)
         assert {p.name for p in scratch.iterdir()} == set(WRITING_RESULTS)
         if options.verify_only:
