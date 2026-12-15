@@ -1,4 +1,4 @@
-# Retightening can lower bolt stress ranges yet shorten fatigue life in a lattice wind turbine tower joint
+# Prior damage can reverse the effect of bolt retightening on fatigue life in lattice wind turbine tower joints
 
 The synchronous loading records are stored as four consecutive binary parts, from `section_records.zip.part1` to `section_records.zip.part4`. The entry point reads the parts in order, checks the SHA-256 digest of the complete archive and restores it in the working directory. Keep the four parts together.
 
