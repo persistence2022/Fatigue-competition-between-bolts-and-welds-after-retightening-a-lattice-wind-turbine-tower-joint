@@ -9,6 +9,20 @@ assert(all(isinf(h(2:end,:)),'all'))
 [e,k]=lower_envelope([3;1;1],[0;0;0]);assert(isequal(k,2)&&isequal(e,[0;1]))
 [e,k]=lower_envelope([1;1.5;2.0000000001],[0;-1;-2]);
 assert(isequal(k,[1;2;3]) && e(3)>e(2) && e(3)-e(2)<2e-10)
+for g=[1 2 5]
+ p=rand(144*g,240);u=rand(144*g,240);
+ [h,f]=shank_times(p(:),u(:),.6,2.5);
+ for j=1:144
+  v=circshift(u,-g*(j-73),1)./(1-.6*p);
+  hh=1./max(reshape(v,[],24))';
+  assert(isequal(hh,h(:,j)))
+  if j==1,[hf,ff]=shank_times(p(:),u(:),.6,2.5/g);assert(isequal(ff,f)),end
+  k=mod(g*(j-73)+mod(j,g),144*g);
+  target=mod(k+72*g,144*g)+1;
+  v=circshift(u,-k,1)./(1-.6*p);
+  assert(isequal(1./max(reshape(v,[],24))',hf(:,target)))
+ end
+end
 for trial=1:15
  b=rand(30,1);m=randn(30,1);[edge,ids]=lower_envelope(b,m);
  for ii=1:numel(ids)

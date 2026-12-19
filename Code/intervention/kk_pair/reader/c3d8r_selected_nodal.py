@@ -24,7 +24,18 @@ class SelectedC3D8RReader:
             field=fr.fieldOutputs['S'].getSubset(region=instance,position=INTEGRATION_POINT,readOnly=ON)
             assert tuple(field.componentLabels)==('S11','S22','S33','S12','S13','S23')
             found=set();ledger=ExactContributionLedger()
-            for block in field.bulkDataBlocks:
+            if str(field.values[0].precision)=='DOUBLE_PRECISION':
+                for v in field.values:
+                    e=int(v.elementLabel)
+                    if e not in selected:continue
+                    assert str(v.precision)=='DOUBLE_PRECISION' and v.integrationPoint==1
+                    assert instance.getElementFromLabel(e).type=='C3D8R' and section_identity(v.sectionPoint) is None
+                    value=np.asarray(v.dataDouble,dtype=float)
+                    assert value.shape==(6,) and np.isfinite(value).all()
+                    if not ledger.accept((name,e),(str(v.position),1,str(v.type)),value,v.localCoordSystemDouble):continue
+                    found.add(e)
+                    for n in selected[e]:nodal.setdefault((name,n),[]).append(value)
+            for block in ([] if str(field.values[0].precision)=='DOUBLE_PRECISION' else field.bulkDataBlocks):
                 elements=np.asarray(block.elementLabels);data=np.asarray(block.data)
                 chosen_indices=np.nonzero(np.isin(elements,list(selected)))[0]
                 for i in chosen_indices:

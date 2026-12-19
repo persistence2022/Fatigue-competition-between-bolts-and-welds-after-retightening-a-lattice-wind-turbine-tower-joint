@@ -1,9 +1,9 @@
 function age_frontier(out,D,C)
-phi=-180:C.step:180-C.step;P=D.main_W3(:,3);U=D.main_W3(:,1);
-Pstar=max(P);P=P/Pstar;P=reshape(P,144,240);U=reshape(U,144,240);
+phi=((-round(180/C.step)):(round(180/C.step)-1))*C.step;P=D.main_W3(:,3);U=D.main_W3(:,1);
+Pstar=max(P);P=P/Pstar;z=numel(P)/240;P=reshape(P,z,240);U=reshape(U,z,240);
 idx=31:40; J=setdiff(1:240,idx);
 F=1/max(U(:,idx),[],'all');
-P4=P(:,idx);U4=U(:,idx); G={};Z={};T={};L={};guard=0;
+P4=P(:,idx);U4=U(:,idx); G=cell(20*numel(phi),7);nG=0;Z={};T={};L={};guard=0;
 for w=string(C.welds(:))'
  W=D.("weld_"+w);S=D.side_W3;
  D0=[S(:,3)/Pstar;W(:,3)/Pstar;max(P(:,J),[],1)';0];
@@ -21,7 +21,7 @@ for w=string(C.welds(:))'
  for tau=[1 1.05 C.tau 1.25 1.5]
   X=zeros(numel(phi),1);
   for h=1:numel(phi)
-   V=circshift(U4,-round(phi(h)/C.step),1);
+   V=circshift(U4,-round(phi(h)*z/360),1);
    onset=NaN;
    for j=1:numel(active)
     k=active(j);lo=edge(j);hi=edge(j+1);v0=V*B(k)/tau;v1=P4+V*M(k)/tau;
@@ -41,9 +41,9 @@ for w=string(C.welds(:))'
     assert((min((1-xx*P4)./V,[],'all')<Kx/tau)==(sign==1))
    end
    X(h)=onset;
-   G(end+1,:)={w,tau,phi(h),onset,onset/Pstar,K,err};
+   nG=nG+1;G(nG,:)={w,tau,phi(h),onset,onset/Pstar,K,err};
   end
-  for radius=0:C.step:180
+  for radius=0:C.centreStep:180
    ix=abs(phi)<=radius;
    Z(end+1,:)={w,tau,radius,min(X(ix)),max(X(ix)),(1-max(X(ix)))/Pstar};
   end

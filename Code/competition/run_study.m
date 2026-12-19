@@ -1,7 +1,7 @@
-function run_study(mode,makeFigures)
+function run_study(mode,makeFigures,D)
 if nargin==0,mode="full";end
-if nargin<2,makeFigures=true;end
-mode=string(mode);assert(ismember(mode,["test","pilot","full","figures","allfigures"]))
+if nargin<2,makeFigures=false;end
+mode=string(mode);assert(ismember(mode,["test","pilot","full"]))
 base=fileparts(mfilename('fullpath')); s=fileparts(base);
 d=fullfile(base,'data');out=fullfile(s,'results');fig=fullfile(s,'figures');
 if mode=="pilot",out=fullfile(base,'pilot');fig=out;end
@@ -10,17 +10,10 @@ if ~isfolder(fig),mkdir(fig);end
 C=jsondecode(fileread(fullfile(base,'config.json')));rng(C.seed,'twister')
 fprintf('MATLAB %s, %s, seed %d, %s\n',version,computer,C.seed,mode);
 if mode=="test",test_core;return;end
-D=load_fields(d);
-if mode=="figures"||mode=="allfigures"
- plot_study(out,fig,D,C,false)
- if mode=="allfigures"
-  addpath(fullfile(s,'intervention'),fullfile(s,'loading'));plot_domain;plot_probe;
- end
- return
-end
+if nargin<3,D=load_fields(d);end
 pilot=mode=="pilot";tic0=tic;
 test_core; keys=["config.json","sweep_pair.m","read_pair_cache.m","gain_bounds.m","shank_times.m","load_fields.m","read_preloads.m","run_study.m","hashfile.m","test_core.m","data/binary.csv","data/preload.csv","data/source.csv"];
-sig=version+"|"+computer+"|"+mode;
+sig=version+"|"+computer+"|"+mode+"|"+D.sig;
 for k=1:numel(keys),sig=sig+"|"+hashfile(fullfile(base,keys(k)));end
 cache=fullfile(out,'cache');if ~isfolder(cache),mkdir(cache);end
 pairs=1:height(C.pairs);if pilot,pairs=7;end
@@ -47,8 +40,8 @@ assert(all(isfinite(T.lower)) && all(T.lower>=1-C.tie) && all(T.upper>=T.lower-C
 assert(all(T.onlyTarget<=T.allKnown+1e-9));ok=T.ratioOther>=1;assert(max(abs(T.onlyTarget(ok)-T.allKnown(ok)))<1e-9)
 writetable(T,fullfile(out,'decision.csv'));writetable(A,fullfile(out,'information.csv'));writetable(Z,fullfile(out,'profiles.csv'));
 writetable(array2table(cost,'VariableNames',{'pair','cache_hit','first_seconds','elapsed_s'}),fullfile(out,'runtime.csv'))
-if ~pilot,assert(height(T)==20224 && height(Z)==3456);end
+if ~pilot,assert(height(T)==20224 && height(Z)==24*round(360/C.step));end
 extra_analysis(out,D,C,pilot);
-if makeFigures,plot_study(out,fig,D,C,pilot);end
+assert(~makeFigures)
 fprintf('Completed %d decisions in %.3f s including export.\n',height(T),toc(tic0));
 end

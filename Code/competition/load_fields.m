@@ -12,5 +12,23 @@ for k=1:height(M)
  assert(isequal(size(a),[M.rows(k) 7]) && all(isfinite(a)&a>=0,'all'))
  D.(M.channel(k))=a;
 end
+rates=fullfile(fileparts(fileparts(base)),'rates');
+A=fullfile(rates,'angular.csv'); assert(isfile(A));
+fields=readtable(A,'TextType','string'); assert(height(fields)==70);
+D.sig=string(hashfile(A));
+for channel=required
+ rows=fields(fields.channel==channel,:);
+ assert(isequal(rows.field,["U";"W45";"W225";"L0";"L1";"H0";"H1"]) && all(rows.stride==rows.stride(1)))
+ stride=rows.stride(1); n=rows.angles(1); sampled=1:stride:n;
+ assert(numel(sampled)==round((n-1)/stride)+1 || mod(n,stride)==0)
+ a=zeros(numel(sampled)*rows.sections(1),7);
+ for idx=1:7
+  f=fullfile(rates,rows.file(idx));assert(strcmpi(hashfile(f),rows.sha256(idx)))
+  fid=fopen(f,'rb','ieee-le');assert(fid>0);q=fread(fid,[n,inf],'double');fclose(fid);
+  assert(size(q,2)==rows.sections(idx) && all(isfinite(q)&q>=0,'all'))
+  a(:,idx)=reshape(q(sampled,:),[],1);
+ end
+ D.(channel)=a;
+end
 D.force=read_preloads(fullfile(base,'preload.csv'));
 end

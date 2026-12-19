@@ -1,0 +1,17 @@
+case,curve,view,rule,section,lo,hi
+slip,W3,normal,finite,M04/40,-141.48,-141.32
+slip,W3,normal,replay,M04/40,-141.48,-141.32
+slip,W3,normal,separate,M04/40,-141.48,-141.32
+slip,W3,normal,without,M04/40,-141.48,-141.32
+slip,W3,sector,finite,M04/40,-141.48,-141.32
+slip,W3,sector,finite,TC1-18/0,-21.53,-21.32
+slip,W3,sector,replay,M04/40,-141.48,-141.32
+slip,W3,sector,replay,TC1-18/0,-21.53,-21.32
+slip,W3,sector,separate,M04/40,-141.48,-141.32
+slip,W3,sector,separate,TC1-18/0,-21.53,-21.32
+slip,W3,sector,without,M04/40,-141.48,-141.32
+slip,W3,sector,without,TC1-18/0,-21.53,-21.32
+slip,F1,sector,finite,TC1-18/0,-21.63,-21.32
+slip,F1,sector,replay,TC1-18/0,-21.63,-21.32
+slip,EC3,sector,finite,TC1-18/0,-21.63,-21.32
+slip,EC3,sector,replay,TC1-18/0,-21.63,-21.32

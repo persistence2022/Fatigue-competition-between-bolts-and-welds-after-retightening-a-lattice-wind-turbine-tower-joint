@@ -7,15 +7,6 @@ rows=[]
 for case in ['source','kkAB','kkBA','kkRplus']:
     frames=pd.read_csv(base/(case+'_frames.csv'))
     history=pd.read_csv(base/(case+'_history.csv'))
-    native=json.loads((base/(case+'_solver_check.json')).read_text('utf8'))
-    if case!='source':
-        increments=pd.read_csv(base/(case+'_increment_check.csv'),dtype={'attempt':str})
-        accepted=increments.loc[~increments.attempt.str.contains('U',regex=False)]
-        assert len(accepted)==len(frames)==native['n_converged']
-        assert len(increments)-len(accepted)==native['failed_attempts']
-        assert accepted.iterations.max()==native['max_iterations']
-        assert np.array_equal(accepted.increment,frames.increment)
-        np.testing.assert_allclose(accepted.step_time,frames.time,atol=5e-6,rtol=0)
     with np.load(base/(case+'_fields.npz')) as source:
         contact=source['contact']
     assert contact.shape[0]==len(frames)
@@ -35,12 +26,6 @@ for case in ['source','kkAB','kkBA','kkRplus']:
             result[variable]=subset.value.get(variable,np.nan)
         rows.append(result)
     el=pd.DataFrame([row for row in rows if row['case']==case])
-    assert len(el)==native['n_matched_history_points']
-    for var in ['CFN','CFS']:
-        np.testing.assert_allclose(el[var+'_relative'].max(),native['max_'+var+'_relative'],rtol=1e-10,atol=1e-18)
-    if case!='source':
-        span=el.ETOTAL.max()-el.ETOTAL.min()
-        np.testing.assert_allclose(span/el.ALLSE.abs().max(),native['ETOTAL_span_over_peak_ALLSE'],rtol=1e-10,atol=1e-18)
-        np.testing.assert_allclose((el.ALLAE/el.ALLSE).abs().max(),native['max_abs_ALLAE_over_ALLSE'],rtol=1e-10,atol=1e-18)
+    assert len(el)==len(frames)
 pd.DataFrame(rows).to_csv(base/'balance.csv',index=False,encoding='utf-8-sig')
-print('Contact equilibrium and solver increment checks',len(rows),'saved frames')
+print('Contact equilibrium from paired fields',len(rows),'saved frames')

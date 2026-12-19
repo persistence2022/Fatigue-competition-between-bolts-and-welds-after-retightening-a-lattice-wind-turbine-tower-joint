@@ -1,3 +1,0 @@
-﻿old,future,x,radius,centre,target,minSensors,subsets_examined,strict_pass_counts_by_size,smallest_size
-L1,L1,0.9,0.0,-150.0,3,7,128,"{""7"": 1}",7
-L1,L1,0.9,0.0,150.0,3,7,128,"{""7"": 1}",7

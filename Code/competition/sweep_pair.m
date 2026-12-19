@@ -1,12 +1,12 @@
 function [T,A,Z]=sweep_pair(D,C,k,pilot)
-a=C.pairs(k,1); b=C.pairs(k,2); phi=-180:C.step:180-C.step; iz=find(phi==0);
+a=C.pairs(k,1); b=C.pairs(k,2); phi=((-round(180/C.step)):(round(180/C.step)-1))*C.step; iz=find(phi==0);
 X=C.x(:)';types=string(C.choices);wdefs=string(C.welds);
 if pilot,types="W3";X=[0 .98 .999];end
 rr=C.radii(:)'; nr=numel(rr); J=(1:24)';
-R=cell(0,44);Y=cell(0,16);Q=cell(0,11);
+R=cell(0,44);Y=cell(0,16);Q=cell(0,11);nQ=0;if a==3 && b==1,Q=cell(24*numel(phi),11);end
 for ib=1:numel(types)
  t=types(ib); main=D.("main_"+t);side=D.("side_"+t);
- P=main(:,a); U=main(:,b); po=max(reshape(P,1440,24))'; [~,rankP]=max(po);
+ P=main(:,a); U=main(:,b); po=max(reshape(P,[],24))'; [~,rankP]=max(po);
  rankF=0;if a<=3,[~,rankF]=min(D.force(:,a));end
  exposureKeys=[];Hsaved={};Fsaved={};
  for iw=1:numel(wdefs)
@@ -57,7 +57,7 @@ for ib=1:numel(types)
    if a==3&&b==1&&t=="W3"&&(kind=="absolute"||any(abs(x-C.profiles(:))<1e-10))
     for h=1:numel(phi)
      z=H(:,iz);z(4)=H(4,h);rem=min(min(z(J~=4)),O);lim=min(rem,F(4));
-     Q(end+1,:)={nn,w,x,phi(h),z(4),S,W,rem,lim,min(z(4),rem),lim/min(z(4),rem)};
+     nQ=nQ+1;Q(nQ,:)={nn,w,x,phi(h),z(4),S,W,rem,lim,min(z(4),rem),lim/min(z(4),rem)};
     end
    end
   end
@@ -65,5 +65,5 @@ for ib=1:numel(types)
 end
 T=cell2table(R,'VariableNames',split("old future bolt weld view x n radius kind keep0 cap0 side toe main0 first hub g0 id0 lower id upper idUp status coupled peak0 peakFloor peakId force0 forceFloor forceId separated sepId allKnown onlyTarget onlyOthers noneKnown ratioOther epsCritical extraBudget optimism cappedRatioOther freshMain0 firstMask capGroupMask")');
 A=cell2table(Y,'VariableNames',split("pair bolt weld x radius tested onlyTarget allKnown ratioOther remaining fresh nonmain peakId forceId bestFloor cappedRatioOther")');
-Z=cell2table(Q,'VariableNames',split("n weld x phi main04 side toe remaining after before gain")');
+Z=cell2table(Q(1:nQ,:),'VariableNames',split("n weld x phi main04 side toe remaining after before gain")');
 end

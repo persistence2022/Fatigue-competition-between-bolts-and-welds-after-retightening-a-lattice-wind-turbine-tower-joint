@@ -1,6 +1,17 @@
 function [edge,active]=lower_envelope(b,m)
 b=b(:);m=m(:);
 assert(~isempty(b) && isequal(size(b),size(m)) && all(isfinite([b;m])))
+if numel(b)>4e5
+ pool=1:numel(b);
+ for x=[0 1 .75]
+  [~,i]=min(b(pool)+m(pool)*x);
+  i=pool(i);v=b(pool);w=v+m(pool);
+  pool=pool((v<=b(i)+32*eps(abs(b(i)))) | (w<=b(i)+m(i)+32*eps(abs(b(i))+abs(m(i)))));
+ end
+ if numel(pool)<numel(b)/2
+  [edge,id]=lower_envelope(b(pool),m(pool));active=reshape(pool(id),[],1);return
+ end
+end
 n=numel(b);
 ordered=sortrows([-m,b,(1:n)'],[1 2 3]);
 ids=ordered(:,3);

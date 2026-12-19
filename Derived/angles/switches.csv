@@ -1,0 +1,3 @@
+material,shift,old,future,bolt,weld,view,x,radius,lower,upper,status,referenceLower,referenceUpper,referenceStatus
+2.5,2.5,L0,H0,W3,DNV,normal,0.995,45,1.09142346416413,2.00754270054602,0,1.1078862448962499,2.007555318652785,1
+2.5,2.5,L1,H1,W3,IIW,normal,0.995,45,1.11831681817969,1.81649497973606,1,1.091707717567073,1.8165973141125136,0

@@ -6,7 +6,7 @@ fields=load_fields(fullfile(code,'data'));
 cfg=jsondecode(fileread(fullfile(code,'config.json')));
 result=readtable(fullfile(study,'results','decision.csv'),'TextType','string');
 result=result(result.kind=="grid",:);
-theta=-180:cfg.step:180-cfg.step;
+theta=(-round(180/cfg.step):(round(180/cfg.step)-1))*cfg.step;
 bestUpper=zeros(height(result),1);rivalUpper=bestUpper;peakLoss=bestUpper;
 eligible=bestUpper;first=bestUpper;second=bestUpper;cover=false(height(result),1);
 c=1;
@@ -15,13 +15,20 @@ for pair=1:size(cfg.pairs,1)
  for grade=string(cfg.choices(:))'
   main=fields.("main_"+grade);side=fields.("side_"+grade);
   prior=main(:,old);future=main(:,new);
-  [~,peakBolt]=max(max(reshape(prior,1440,24),[],1));
+  [~,peakBolt]=max(max(reshape(prior,[],24),[],1));
+  mem=[];HH={};FF={};
   for weldName=string(cfg.welds(:))'
    weld=fields.("weld_"+weldName);maxRate=max([max(prior),max(side(:,old)),max(weld(:,old))]);
    for fraction=cfg.x(:)'
     n=fraction/maxRate;
     nonMain=min(1/max(side(:,new)./(1-n*side(:,old))),1/max(weld(:,new)./(1-n*weld(:,old))));
-    [retained,fresh]=shank_times(prior,future,n,cfg.step);
+    pos=find(mem==n,1);
+    if isempty(pos)
+     [retained,fresh]=shank_times(prior,future,n,cfg.step);
+     mem(end+1)=n;HH{end+1}=retained;FF{end+1}=fresh;
+    else
+     retained=HH{pos};fresh=FF{pos};
+    end
     for width=cfg.radii(:)'
      assert(result.old(c)==string(cfg.old{old}) && result.future(c)==string(cfg.old{new}) && ...
        result.bolt(c)==grade && result.weld(c)+"_"+result.view(c)==weldName && ...

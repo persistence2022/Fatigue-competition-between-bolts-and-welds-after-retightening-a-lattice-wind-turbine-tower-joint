@@ -1,0 +1,15 @@
+case,dlc,model,fitKnots,testStates,condition
+D1,dlc1.2,bending,102,32,1.0
+D1,dlc1.2,paired,102,32,1.4848018769405353
+D2,dlc2.4a,bending,102,30,1.0
+D2,dlc2.4a,paired,102,30,1.6214186230070056
+D3,dlc2.4b,bending,102,34,1.0
+D3,dlc2.4b,paired,102,34,1.5367530717174154
+D4,dlc2.4c,bending,102,26,1.0
+D4,dlc2.4c,paired,102,26,1.4034745664967916
+D5,dlc3.1,bending,102,20,1.0
+D5,dlc3.1,paired,102,20,1.3169093498527222
+D6,dlc4.1,bending,102,21,1.0
+D6,dlc4.1,paired,102,21,1.378893167963652
+D7,dlc6.4,bending,102,17,1.0
+D7,dlc6.4,paired,102,17,1.4193930929127594
