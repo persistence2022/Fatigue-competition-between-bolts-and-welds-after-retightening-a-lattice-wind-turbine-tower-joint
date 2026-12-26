@@ -56,7 +56,7 @@ def generate(source,models,engineering):
                 name,dof,num=s.split(',')
                 key=name,int(dof)
                 if key in changed and float(num)==q*old[key]:
-                    assert '-fatigue' in ''.join(lines[-6:])
+                    assert float(num)!=dead[key] and abs(prescribed(part)[key]-dead[key]-float(num))<1.e-7
                     count+=1
                     s=name+','+dof+','+format(new[key]*q,'.16g')+'\n'
             lines.append(s)

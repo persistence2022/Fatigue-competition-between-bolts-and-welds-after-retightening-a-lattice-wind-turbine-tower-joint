@@ -1,6 +1,6 @@
 # Bolt retightening can shorten the predicted fatigue life of a lattice wind turbine tower joint
 
-The matched comparison starts at the same return state. One branch keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on either branch gives two further actions at the same branch stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
+The comparison of two loading paths starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
 
 ## Contents
 
@@ -20,13 +20,13 @@ python -m pip install -r requirements.txt
 python -B run_study.py --stage verify --work ../Checks
 ~~~
 
-The verification command checks the manifest, elementary range identities, independent pointwise rainflow calculations at the controlling directions, survival bounds, observation counts, component-wise load balance, full-record inequalities, mixtures of stress windows, continuation horizons and the stud comparison. It reads the supplied results. For a recalculation, use the next command with a separate writable directory. Set `MATLAB_EXECUTABLE` to the full path to the MATLAB executable if it is absent from PATH.
+The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the weld direction analysis and both assessments of the 342 records. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
 
 ~~~text
 python -B run_study.py --stage all --work ../Calculation
 ~~~
 
-The principal calculations are deterministic. Auxiliary numerical tests initialise their own random generators with fixed seeds in the supplied code. The default calculation calls MATLAB in batch mode. The Python entry point coordinates data checks, stress projection, angular bounding and loading comparisons. MATLAB calculates the registration and selection results. The full calculation reads the inputs and writes new numerical results to `../Calculation/Derived`. It retains intermediate grids in that workspace for reuse. The grids at 0.05° and 0.025° use much more space than the compressed input fields. A 30 GB workspace is recommended for postprocessing. Native output databases require additional storage. The reference calculation uses three MATLAB computational threads and a single BLAS thread in each Python subprocess. Set `STUDY_FREE_MB` on Windows to defer memory-intensive stages until the physical and commit headroom both exceed the specified amount in MB.
+The principal calculations are deterministic. Auxiliary numerical tests initialise their own random generators with fixed seeds in the supplied code. The default calculation calls MATLAB in batch mode. The Python entry point coordinates data checks, stress projection, angular bounding and loading comparisons. MATLAB calculates the registration and selection results. The full calculation reads the inputs and writes new numerical results to `../Calculation/Derived`. It retains intermediate grids in that workspace for reuse. The grids at 0.05° and 0.025° use much more space than the compressed input fields. A 30 GB workspace is recommended for postprocessing. Native output databases require additional storage. The reference calculation uses up to three MATLAB computational threads and one BLAS thread in each Python subprocess. Set `STUDY_FREE_MB` on Windows to defer memory-intensive stages until the physical and commit headroom both exceed the specified amount in MB.
 
 ## Running stages separately
 
@@ -59,7 +59,24 @@ python -m pip install -r requirements-figures.txt
 python -B run_study.py --stage figures --work ../Artwork
 ~~~
 
-This produces MATLAB FIG, EMF, PDF and SVG files in `../Artwork/Figures`. The same call writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The 37 quantitative figures include the changes in governing detail as the prior exposure increases. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 5 and the graphical abstract accompany the article separately.
+The graphics stage produces EMF, PDF and SVG files for 39 quantitative figures in ../Artwork/Figures. The stage also saves MATLAB FIG files for 36 figures. These three commands draw Figures 11, 12 and S27 directly from the numerical tables in Python.
+
+~~~text
+python -B Code/art/draw_windows.py ../WindowFigure
+python -B Code/art/draw_timing.py ../WindowFigure
+python -B Code/art/draw_support.py ../WindowFigure
+~~~
+
+To recalculate the action ratios, load comparisons and exposure intervals from the supplied fields and tables, use the following commands.
+
+~~~text
+python -B Code/comparisons/actions_and_exposure.py --results Derived --out ../Comparisons
+python -B Code/comparisons/timing.py --results Derived --out ../Comparisons
+python -B Code/comparisons/weld_directions.py --results Derived --timing ../Comparisons --out ../Comparisons
+python -B Code/comparisons/record_bounds.py --results Derived --out ../Comparisons
+~~~
+
+The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 5 and the graphical abstract accompany the article separately.
 
 ## Optional structural calculations
 
@@ -84,14 +101,14 @@ Use a short solver directory on a local drive with adequate disk space and retai
 
 The 39 response jobs include a matched pair named `basisH` and `basisR`. The two paths start at the same equilibrated return in `hold`. Their probe coefficients come from member force and moment tables. The two `D4x` jobs test a separate window with high leverage in DLC 2.4c. The coefficient and leverage comparisons are calculated by the engineering stage.
 
-The pair `D2pH` and `D2pR` applies the 17 synchronous pairs of DLC 2.4a three times. Both return transitions are solved under load. The `return_paths` and `continuation` calculations use the full sequence of accepted increments. These 39 response jobs exclude the common assembly `p225`. In addition to the jobs used in the comparisons, the deck builder writes intermediate files for the spatial discretisation. Follow the dependency list when selecting jobs.
+The pair `D2pH` and `D2pR` applies the 17 synchronous pairs of DLC 2.4a three times. Both return transitions are solved under load. The `return_paths` and `continuation` calculations use the full sequence of accepted increments. The 39 response jobs exclude the common assembly `p225`. In addition to the jobs used in the comparisons, the deck builder writes intermediate files for the spatial discretisation. Follow the dependency list when selecting jobs.
 
 The two `coupledD2` jobs reuse the input load pairs of DLC 2.4a with the equilibria of the modified mesh. The matched `slipD2H` and `slipD2R` pair uses those loads after assembly and intervention at half the elastic slip allowance on that mesh. Run the other jobs in the order printed by the job planner. Use full output precision. The output database reader checks section indices, weld geometry, duplicate contributions, contact nodes where present, precision and completion. It writes `response` arrays in the external work directory. To read an existing database, add `--database` followed by the folder containing the named ODB file. Run `--task compare` to read the extracted arrays again. The program reports absolute differences and differences divided point by point by the larger of one and the absolute reference value. An exact match is expected when reading the same database with the same extraction settings. A new solver run can follow a different equilibrium path. Compare the increment states and reaction balance before comparing small changes of range. Keep the supplied arrays intact.
 
-The `coupledH` analysis writes a restart at the permanent load. The diagnostic branch `coupledPrior` and the loading path to intervention both start from this equilibrium on the modified mesh. The `slipH` analysis starts a separate assembly with the smaller elastic slip fraction. The seven stored diagnostic histories are inputs to the screening calculation. Each history scales prior damage. It is independent of the subsequent mechanical path to the return state. The assembly and local intervention decks regenerate the matched mechanical responses. Each conditional bound refers to one passage through a complete load record. The two-component transfer models provide stress estimates for those records.
+The `coupledH` analysis writes a restart at the permanent load. The diagnostic branch `coupledPrior` and the loading path to intervention both start from this equilibrium on the modified mesh. The `slipH` analysis starts a separate assembly with the smaller elastic slip fraction. The seven stored diagnostic histories are inputs to the screening calculation. Each history scales prior damage. It is independent of the subsequent mechanical path to the return state. The assembly and local intervention decks regenerate the matched mechanical responses. The survival test in Section S7.4 covers one record after the diagnostic history. The cumulative comparison in Section S10.7 counts the 342 records separately and combines their damage by occurrence weight.
 
 To reconstruct the compact equilibrium table from new solver output, call `Code/models/iteration.py extract` with the folder containing the solver message and status files, a destination CSV and the response job names in the order printed by `native_fields.py`, omitting p225. Use a different destination from the supplied file. Equilibrium evaluations use the last iteration of each accepted increment. The model data include all load increments used for stress recovery.
 
 ## Dependencies and rights
 
-The [stud comparison](Inputs/comparison/Attribution.md) carries its own attribution and redistribution terms. The dependencies are installed separately and retain their own licensing terms. NumPy, pandas, pypdf and ReportLab use BSD licences. The presentation scripts require lxml and python-pptx. The latter uses the MIT licence. See the [pypdfium2 notices](https://pypdfium2.readthedocs.io/en/stable/readme.html#licensing) for the included PDFium components. [PyMuPDF](https://pypi.org/project/PyMuPDF/) is available under the AGPL or a commercial agreement. Use MATLAB, Abaqus, Microsoft PowerPoint and system fonts under their respective licences.
+The [stud comparison](Inputs/comparison/Attribution.md) carries its own attribution and redistribution terms. The dependencies are installed separately and retain their own licensing terms. NumPy, pandas, pypdf and ReportLab use BSD licences. See the [pypdfium2 notices](https://pypdfium2.readthedocs.io/en/stable/readme.html#licensing) for the included PDFium components. [PyMuPDF](https://pypi.org/project/PyMuPDF/) is available under the AGPL or a commercial agreement. Use MATLAB, Abaqus, Microsoft PowerPoint and system fonts under their respective licences.

@@ -31,7 +31,7 @@ for i=1:3,for j=1:3
 end,end
 axis(a,[.5 3.5 .5 3.5]);set(a,'YDir','reverse','XTick',1:3,'YTick',1:3,'XTickLabel',{'04','21','20'},'YTickLabel',{'04','21','20'},'YGrid','off');
 xlabel(a,'Bolt selected for renewal');ylabel(a,'Bolt with most to gain');
-drawnow;savefig(f,fullfile(dest,'Figure_14.fig'));close(f)
+drawnow;savefig(f,fullfile(dest,'Figure_15.fig'));close(f)
 end
 function a=panel(f,i)
 l=mod(i-1,2)*9;b=(2-ceil(i/2))*6.95;

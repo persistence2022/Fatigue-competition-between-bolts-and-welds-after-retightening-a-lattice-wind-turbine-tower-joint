@@ -47,7 +47,7 @@ def create(base,models):
         src=section(src,case,act,rec)
     assert len(rec)==960
     table(models/'beam_coordinates.csv',rec)
-    src,n=re.subn(r'\*\* OUTPUT REQUESTS\n.*?\*End Step',r'*Restart, write, frequency=0\n*Output, field, frequency=0\n*Output, history, frequency=0\n*End Step',src,flags=re.DOTALL)
+    src,n=re.subn(r'\*Restart, write,[^\n]+\n.*?\*End Step',r'*Restart, write, frequency=0\n*Output, field, frequency=0\n*Output, history, frequency=0\n*End Step',src,flags=re.DOTALL)
     assert n==4
     hold=(models/'hold.inp').read_text('ascii')
     parent=src+hold[hold.index('*Step, name=HIST_01'):]

@@ -36,7 +36,7 @@ def prepare(base,vertices,out):
  def step(name,q,m,n):
   y=replace_step(f[-1],n).replace('TEST1_06',name)
   field=native(q,m)
-  s=y[:y.index('** LOADS')]+'*Cload, op=NEW\n'+''.join('%s, %d, %.16g\n'%(k[0],k[1],a)for k,a in field.items())+y[y.index('** OUTPUT REQUESTS'):]
+  s=y[:y.index('*Cload, op=NEW')]+'*Cload, op=NEW\n'+''.join('%s, %d, %.16g\n'%(k[0],k[1],a)for k,a in field.items())+y[y.index('*Restart, write'):]
   assert max(abs(prescribed(s)[k]-z)/max(abs(z),1)for k,z in field.items())<1.e-12
   s=s.replace('*Restart, write, overlay, frequency=1','*Restart, write, frequency=0')
   return s

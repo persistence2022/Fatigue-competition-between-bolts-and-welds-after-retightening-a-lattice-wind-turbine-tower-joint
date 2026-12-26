@@ -171,6 +171,12 @@ def engineering():
     call('continuation',source,work/'enclose',work/'windows',19,*tags,'D4x','coupledD2','slipD2','D2p1','D2p2','D2p3')
     call('window_errors',source,work/'enclose',work/'windows','D1','D2','D3','D4','D5','D6','D7','D2p3','coupledD2','slipD2')
     call('matched_horizons',source,work/'enclose',work/'windows')
+def contrasts(results,destination):
+    for file in ('actions_and_exposure.py','timing.py','record_bounds.py'):
+        run(sys.executable,'-B',root/'Code/comparisons'/file,
+            '--results',results,'--out',destination,here=work)
+    run(sys.executable,'-B',root/'Code/comparisons/weld_directions.py',
+        '--results',results,'--timing',destination,'--out',destination,here=work)
 def verify():
     from response import rows
     from evidence import validate
@@ -178,6 +184,14 @@ def verify():
         if hashfile(root/row['file'])!=row['sha256']:raise ValueError(row['file'])
     call('bound_tests',source)
     validate(root/'Derived',source,work)
+    contrasts(root/'Derived',work/'comparisons')
+    import pandas as pd
+    products = sorted((work/'comparisons').glob('*.csv'))
+    if {f.name for f in products} != {f.name for f in (root/'Derived/comparisons').glob('*.csv')}:
+        raise ValueError('Unexpected set of comparison tables.')
+    for file in products:
+        original=root/'Derived/comparisons'/file.name
+        pd.testing.assert_frame_equal(pd.read_csv(file),pd.read_csv(original),rtol=1.e-8,atol=1.e-13)
 def figures():
     p=root/'Code/art'
     exe=os.environ.get('MATLAB_EXECUTABLE') or shutil.which('matlab')
@@ -254,6 +268,7 @@ def assemble():
     from evidence import collect,validate
     collect(work,source,work/'Derived')
     validate(work/'Derived',source,work)
+    contrasts(work/'Derived',work/'Derived/comparisons')
 
 def main():
     global work,options,decksdir,record,stamp

@@ -74,7 +74,7 @@ def prepare(base,out,tag='solid'):
   from subdivide import section
   rec=[]
   for key,act in [('LS1','XGLS'),('LS2','BOLT')]:s=section(s,key,act,rec)
- s,k=re.subn(r'\*\* OUTPUT REQUESTS\n.*?\*End Step',r'*Restart, write, frequency=0\n*Output, field, frequency=0\n*Output, history, frequency=0\n*End Step',s,flags=re.DOTALL)
+ s,k=re.subn(r'\*Restart, write,[^\n]+\n.*?\*End Step',r'*Restart, write, frequency=0\n*Output, field, frequency=0\n*Output, history, frequency=0\n*End Step',s,flags=re.DOTALL)
  assert k==4
  if tag=='coupled':
   saved,tail=s.rsplit('*Restart, write, frequency=0',1)

@@ -11,7 +11,7 @@ yline(a,-.5,':','Color',[.75 .78 .8]);
 set(a,'YTick',[-1 0 1 3 5 7],'YTickLabel',{'N/A','0','1','3','5','7'},'YLim',[-1.55 7.5]);
 angular(a,'Measured centre (°)','Minimum measured shanks')
 a=frame(f,3);t=sb(sb.old=="W225"&sb.future=="U",:);yy=histcounts(t.minSensors,[-1.5 -.5 .5 1.5 25]);bar(a,1:4,yy,.58,'FaceColor',c.b);set(a,'XTick',1:4,'XTickLabel',{'N/A','0','1','2+'});ylabel(a,'Number of reports');xlabel(a,'Minimum measured shanks')
-a=frame(f,4);t=sb(sb.old=="L1"&sb.future=="L1",:);yy=arrayfun(@(x)sum(t.minSensors==x),-1:7);bar(a,-1:7,yy,.65,'FaceColor',c.p);set(a,'XTick',-1:7,'XTickLabel',{'N/A','0','1','2','3','4','5','6','7'});xlabel(a,'Minimum measured shanks');ylabel(a,'Number of reports');ship(f,dest,'Figure_12')
+a=frame(f,4);t=sb(sb.old=="L1"&sb.future=="L1",:);yy=arrayfun(@(x)sum(t.minSensors==x),-1:7);bar(a,-1:7,yy,.65,'FaceColor',c.p);set(a,'XTick',-1:7,'XTickLabel',{'N/A','0','1','2','3','4','5','6','7'});xlabel(a,'Minimum measured shanks');ylabel(a,'Number of reports');ship(f,dest,'Figure_13')
 f=sheet; ns=["W225","W225","L0","L1"];fs=["U","W225","L0","L1"];
 for i=1:4
  a=frame(f,i);t=sb(sb.old==ns(i)&sb.future==fs(i),:);xs=unique(t.x);v=zeros(numel(xs),3);

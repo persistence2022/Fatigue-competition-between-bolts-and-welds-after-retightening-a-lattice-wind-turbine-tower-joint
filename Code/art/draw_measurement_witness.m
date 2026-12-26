@@ -68,7 +68,7 @@ plot(x,[-.3 10.3],[10 10],':','Color',ink,'LineWidth',1.25)
 set(x,'XLim',[-.3 10.3],'XTick',[0 2.5 5 7.5 10],'YLim',[-.5 11.4],'YTick',[0 2.5 5 7.5 10],'YGrid','on')
 xlabel(x,'Report half-width (°)');ylabel(x,'Guaranteed gain (%)')
 leg(x,[h1 h2 h0],{'-150°','+150°','03 unknown'},[101.8 66.0 75.6 6.4])
-drawnow;savefig(f,fullfile(dest,'Figure_13.fig'))
+drawnow;savefig(f,fullfile(dest,'Figure_14.fig'))
 
 
 close(f)

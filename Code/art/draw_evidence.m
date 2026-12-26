@@ -102,9 +102,9 @@ ship(f,folder,'3')
 f=sheet(6);M=get('mechanics/forces');M=sortrows(M(M.run=="full"&startsWith(M.bolt,"M"),:),'angle');
 x=M.angle;assert(height(M)==24);
 a=frame(f,1);
-h1=series(a,x,M.held/1e3,c.g,'-','o',1,5);
-h2=series(a,x,M.locked/1e3,c.p,'--','s',1,3.2);
-h3=plot(a,x,M.uniform/1000,':','Color',c.a,'LineWidth',1.3);
+h1=series(a,x,M.held/1e3,c.b,'-','o',1,5);
+h2=series(a,x,M.locked/1e3,c.o,'--','s',1,3.2);
+h3=plot(a,x,M.uniform/1000,':','Color',c.g,'LineWidth',1.3);
 az(a,'Main-bolt azimuth (°)','Axial force (kN)');ylim(a,[225 710]);key(a,[h1 h2 h3],{'Hold','Retighten','Uniform'})
 a=frame(f,2);G=get('mechanics/locations');G=G(G.run=="full",:);assert(height(G)==5358)
 v=G.delta;
@@ -141,11 +141,11 @@ h1=series(a,x,u(:,1),c.p,'-','s',1,5.2);h2=series(a,x,u(:,2),c.g,'--','o',1,3.5)
 az(a,'Sector azimuth (°)','Normal force change (kN)');ylim(a,[-17 315]);key(a,[h1 h2],{'Coupled','Local addition'})
 a=frame(f,4);E=get('mechanics/extrema');E=E(E.run=="full",:);m=E(E.arm=="H",:);r=E(E.arm=="R",:);
 [ok,ia]=ismember(M.bolt,m.group);assert(all(ok));[ok,ib]=ismember(M.bolt,r.group);assert(all(ok));
-h1=series(a,x,m.rangeMPa(ia),c.g,'-','o',1,5);h2=series(a,x,r.rangeMPa(ib),c.p,'--','s',1,3.2);
+h1=series(a,x,m.rangeMPa(ia),c.b,'-','o',1,5);h2=series(a,x,r.rangeMPa(ib),c.o,'--','s',1,3.2);
 az(a,'Main-bolt azimuth (°)','Peak stress range (MPa)');ylim(a,[.5 1.48]);key(a,[h1 h2],{'Hold','Retighten'})
 a=frame(f,5);U=get('mechanics/opposite');U=U(U.run=="full",:);u=U(U.arm=="H",:);v=U(U.arm=="R",:);
-h1=series(a,u.angle,u.rangeMPa,c.g,'-','o',120,4.1);
-h2=series(a,v.angle,v.rangeMPa,c.p,'--','s',120,3.6);
+h1=series(a,u.angle,u.rangeMPa,c.b,'-','o',120,4.1);
+h2=series(a,v.angle,v.rangeMPa,c.o,'--','s',120,3.6);
 set(a,'XTick',-180:90:180,'XLim',[-185 185],'YLim',[0 .98])
 label(a,'Material azimuth (°)','Bolt 05 stress range (MPa)');key(a,[h1 h2],{'Hold','Retighten'})
 a=frame(f,6);g=["main","side","sector"];ap=E(E.arm=="adjustment",:);cl=[c.b;c.o;c.t];sym={'o','s','^'};
@@ -430,10 +430,10 @@ end
 function reservecharts(get,folder,c)
 f=sheet;
 a=frame(f,1);T=get('extremes/peak_trace');T=T(T.run=="full",:);x=T(T.arm=="R",:);y=T(T.arm=="H",:);
-h1=series(a,y.frame+5,y.sigma,c.g,'-','o',1,4.25);
-h2=series(a,x.frame,x.sigma,c.p,'--','s',1,4.25);
+h1=series(a,y.frame+5,y.sigma,c.b,'-','o',1,4.25);
+h2=series(a,x.frame,x.sigma,c.o,'--','s',1,4.25);
 top=max(x.sigma);ix=find(x.sigma==top,1);
-h3=dot(a,x.frame(ix),top,c.o,'^',5.5);
+h3=dot(a,x.frame(ix),top,c.k,'^',5.5);
 set(a,'XTick',[0 2 4 5 7 9 11 13],'XLim',[-.48 13.48],'YLim',[140 430],'YTick',150:50:400)
 key(a,[h1 h2 h3],{'Hold','Retighten','Peak'})
 label(a,'State along the load path','Stress on bolt 04 (MPa)')
@@ -576,56 +576,10 @@ xy=dot(a,x,mean(Y,2),col,marker,4.3,face);
 end
 function engineering(get,folder,c)
 D=get('engineering/span_summary');labels=loadnames(D.dlc);
-P=get('engineering/window_samples');P=P(P.dlc==D.dlc(1),:);
 A=get('engineering/window_comparisons');A=A(A.view=="normal"&A.knots==17,:);
 W=get('engineering/window_limits');W=W(W.view=="normal"&W.knots==17,:);
 assert(isequal(W.dlc,D.dlc))
 B=get('engineering/window_differences');B=B(B.mode=="quantized",:);
-L=get('extremes/registration_independent');L=L(L.mode=="quantized"&L.prior=="open"&L.view=="normal",:);
-T=get('engineering/spectrum_limits');T=T(T.view=="sector"&T.model=="paired",:);
-assert(height(T)==342*3)
-f=sheet;a=frame(f,1);
-y=P.My_kNm/1000;x=P.Mz_kNm/1000;u=P.use17==1;
-h1=series(a,y,x,c.g,'-','.',1,4.5);
-h2=series(a,y(u),x(u),c.b,'--','o',1,4.1);
-h3=dot(a,y(1),x(1),c.o,'s',5);
-set(a,'XLim',[34 130],'YLim',[-2.97 2.98],'XTick',40:20:120,'YTick',-2:1:2)
-label(a,'Bending moment (MN m)','Torque (MN m)')
-key(a,[h1 h2 h3],{'81 samples','17 knots','Start'})
-a=frame(f,2);
-v=nan(7,6);bolt=nan(7,1);peak=bolt;globalMax=bolt;
-for i=1:7
- q=A(A.dlc==D.dlc(i),:);g=num(q.group);v(i,:)=q.rel(~isnan(g))'*100;
- bolt(i)=q.rel(g==4)*100;peak(i)=q.rel(q.group=="adjusted")*100;globalMax(i)=q.rel(q.group=="main")*100;
- h0=plot(a,i+[0 0],[-max(v(i,:)) -min(v(i,:))],'-','Color',c.l,'LineWidth',3.1);
-end
-assert(all([v(:);peak;bolt;globalMax]<0))
-h1=sevenpoints(a,-bolt,c.b,'o',-.101);h2=sevenpoints(a,-peak,c.p,'s',.101);
-h3=sevenpoints(a,-globalMax,c.t,'d',0);
-sampleaxis(a,labels,'Peak range reduction (%)',[.011 45])
-set(a,'YScale','log','YTick',[.02 .05 .1 .2 .5 1 2 5 10 20],'YTickLabel',{'0.02','0.05','0.1','0.2','0.5','1','2','5','10','20'},'YMinorTick','off')
-key(a,[h0 h1 h2 h3],{'Six bolts','Bolt 04','Peak of six','Peak of 24'})
-a=frame(f,3);
-low=NaN(7,1);hi=low;
-for i=1:7
- ax=L(L.run==W.run(i),:);assert(height(ax)==1)
- low(i)=ax.lossLo;hi(i)=ax.lossHi;
- h0=plot(a,[i i],[low(i) hi(i)],'-','Color',c.l,'LineWidth',2.4);
-end
-C=get('extremes/peak_charges');alone=C.adjBlocks(C.run=="full");
-h1=sevenpoints(a,W.loss,c.p,'s',0);h2=ref(a,alone);uistack(h1,'top');
-sampleaxis(a,labels,'Loss in prior capacity (blocks)',edges([low;hi;alone],.39))
-key(a,[h0 h1 h2],{'Any alignment','Aligned','Adjustment alone'})
-a=frame(f,4);
-X=get('engineering/continuation_large');
-Y=windowset(X,44521,"normal");
-h0=ref(a,1);
-h1=boxat(a,[Y.RHlo Y.RHhi],c.o,'s',-.122,true);
-h2=boxat(a,[Y.CHlo Y.CHhi],c.t,'o',.122,false);
-sampleaxis(a,labels,'Horizon / held horizon',[.182 7.8])
-set(a,'YScale','log','YTick',[.25 .5 1 2 4],'YTickLabel',{'0.25','0.5','1','2','4'},'YMinorTick','off')
-key(a,[h1 h2 h0],{'Retighten','Clear and retighten','Hold'})
-ship(f,folder,'11')
 loadings(get,folder,c,D,labels,A,W,B)
 transientplots(get,folder,c,D,labels)
 frequencytest(get,folder,c,D,labels)
@@ -1102,7 +1056,7 @@ key(a,[h1 h2],{'Any main bolt','Bolt 04'})
 a=frame(f,3);
 X=get('engineering/continuation_large');
 h0=ref(a,1.1);
-vs=["normal","sector"];cm=[c.b;c.o];mk={'o','s'};
+vs=["normal","sector"];cm=[c.b;c.t];mk={'o','s'};
 for j=1:2
  L=zeros(4,2);
  for r=1:2
