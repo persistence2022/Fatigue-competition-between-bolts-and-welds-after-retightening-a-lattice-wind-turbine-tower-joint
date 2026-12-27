@@ -1,6 +1,6 @@
 # Bolt retightening can shorten the predicted fatigue life of a lattice wind turbine tower joint
 
-The comparison of two loading paths starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
+The comparison in Figures 4–9 starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
 
 ## Contents
 
@@ -20,13 +20,17 @@ python -m pip install -r requirements.txt
 python -B run_study.py --stage verify --work ../Checks
 ~~~
 
-The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the weld direction analysis and both assessments of the 342 records. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
+The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the fixed weld projections, the 342-record damage bounds, the weight permutations and the main-bolt comparison across an intervention. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
 
 ~~~text
 python -B run_study.py --stage all --work ../Calculation
 ~~~
 
 The principal calculations are deterministic. Auxiliary numerical tests initialise their own random generators with fixed seeds in the supplied code. The default calculation calls MATLAB in batch mode. The Python entry point coordinates data checks, stress projection, angular bounding and loading comparisons. MATLAB calculates the registration and selection results. The full calculation reads the inputs and writes new numerical results to `../Calculation/Derived`. It retains intermediate grids in that workspace for reuse. The grids at 0.05° and 0.025° use much more space than the compressed input fields. A 30 GB workspace is recommended for postprocessing. Native output databases require additional storage. The reference calculation uses up to three MATLAB computational threads and one BLAS thread in each Python subprocess. Set `STUDY_FREE_MB` on Windows to defer memory-intensive stages until the physical and commit headroom both exceed the specified amount in MB.
+
+## Reading the main comparisons
+
+For Eq. (2), use the rows for a full charge in `Derived/comparisons/probe_balance.csv`. For Figure 6, the other rows vary the initial charge and `Derived/sensitivity/thread_joint.csv` varies the thread classes. For Figure 9, the scale in `Derived/comparisons/timing.csv` distinguishes a change of response at a fixed prior from a change of both histories. For Tables 4 and 5, use `record_caps.csv` and `allocation_extrema.csv` in `Derived/comparisons`. For Table S11 use `regional_bounds.csv`. For Table S12 combine `timing.csv` and `projected_actions.csv`. For Eq. (10) and Table S13, use `path_competition.csv` and `partial_mixture.csv`. The [data guide](Data_guide.md) gives the selections and rounding rules. The two bolt columns refer to upper bounds per fibre. The weld denominator is a lower bound for one station. The calculation uses no retightened full-record fit.
 
 ## Running stages separately
 
@@ -59,11 +63,13 @@ python -m pip install -r requirements-figures.txt
 python -B run_study.py --stage figures --work ../Artwork
 ~~~
 
-The graphics stage produces EMF, PDF and SVG files for 39 quantitative figures in ../Artwork/Figures. The stage also saves MATLAB FIG files for 36 figures. These three commands draw Figures 11, 12 and S27 directly from the numerical tables in Python.
+The graphics stage produces EMF, PDF and SVG files for 41 quantitative figures in ../Artwork/Figures. The stage also saves MATLAB FIG files for 36 figures. These five commands draw Figures 6, 8, 9, 12 and S27 directly from the numerical tables in Python.
 
 ~~~text
+python -B Code/art/draw_balance.py ../WindowFigure
 python -B Code/art/draw_windows.py ../WindowFigure
 python -B Code/art/draw_timing.py ../WindowFigure
+python -B Code/art/draw_order.py ../WindowFigure
 python -B Code/art/draw_support.py ../WindowFigure
 ~~~
 
@@ -74,9 +80,13 @@ python -B Code/comparisons/actions_and_exposure.py --results Derived --out ../Co
 python -B Code/comparisons/timing.py --results Derived --out ../Comparisons
 python -B Code/comparisons/weld_directions.py --results Derived --timing ../Comparisons --out ../Comparisons
 python -B Code/comparisons/record_bounds.py --results Derived --out ../Comparisons
+python -B Code/comparisons/exposure_conditions.py --results Derived --out ../Comparisons
+python -B Code/comparisons/record_order.py --results Derived --out ../Comparisons
+python -B Code/comparisons/stress_channels.py --results Derived --out ../Comparisons
+python -B Code/comparisons/path_competition.py --results Derived --out ../Comparisons
 ~~~
 
-The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 5 and the graphical abstract accompany the article separately.
+The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 10 and the graphical abstract accompany the article separately.
 
 ## Optional structural calculations
 
@@ -105,7 +115,7 @@ The pair `D2pH` and `D2pR` applies the 17 synchronous pairs of DLC 2.4a three ti
 
 The two `coupledD2` jobs reuse the input load pairs of DLC 2.4a with the equilibria of the modified mesh. The matched `slipD2H` and `slipD2R` pair uses those loads after assembly and intervention at half the elastic slip allowance on that mesh. Run the other jobs in the order printed by the job planner. Use full output precision. The output database reader checks section indices, weld geometry, duplicate contributions, contact nodes where present, precision and completion. It writes `response` arrays in the external work directory. To read an existing database, add `--database` followed by the folder containing the named ODB file. Run `--task compare` to read the extracted arrays again. The program reports absolute differences and differences divided point by point by the larger of one and the absolute reference value. An exact match is expected when reading the same database with the same extraction settings. A new solver run can follow a different equilibrium path. Compare the increment states and reaction balance before comparing small changes of range. Keep the supplied arrays intact.
 
-The `coupledH` analysis writes a restart at the permanent load. The diagnostic branch `coupledPrior` and the loading path to intervention both start from this equilibrium on the modified mesh. The `slipH` analysis starts a separate assembly with the smaller elastic slip fraction. The seven stored diagnostic histories are inputs to the screening calculation. Each history scales prior damage. It is independent of the subsequent mechanical path to the return state. The assembly and local intervention decks regenerate the matched mechanical responses. The survival test in Section S7.4 covers one record after the diagnostic history. The cumulative comparison in Section S10.7 counts the 342 records separately and combines their damage by occurrence weight.
+The `coupledH` analysis writes a restart at the permanent load. The diagnostic branch `coupledPrior` and the loading path to intervention both start from this equilibrium on the modified mesh. The `slipH` analysis starts a separate assembly with the smaller elastic slip fraction. The seven stored diagnostic histories are inputs to the screening calculation. Each history scales prior damage. It is independent of the subsequent mechanical path to the return state. The assembly and local intervention decks regenerate the matched mechanical responses. The survival test in Section S7.4 covers one record after the diagnostic history. The cumulative comparison in Sections S10.7 and S10.8 counts the 342 records separately and combines their damage by occurrence weight.
 
 To reconstruct the compact equilibrium table from new solver output, call `Code/models/iteration.py extract` with the folder containing the solver message and status files, a destination CSV and the response job names in the order printed by `native_fields.py`, omitting p225. Use a different destination from the supplied file. Equilibrium evaluations use the last iteration of each accepted increment. The model data include all load increments used for stress recovery.
 

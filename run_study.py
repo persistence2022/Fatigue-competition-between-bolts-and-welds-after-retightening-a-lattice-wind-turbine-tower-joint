@@ -177,6 +177,11 @@ def contrasts(results,destination):
             '--results',results,'--out',destination,here=work)
     run(sys.executable,'-B',root/'Code/comparisons/weld_directions.py',
         '--results',results,'--timing',destination,'--out',destination,here=work)
+    run(sys.executable,'-B',root/'Code/comparisons/exposure_conditions.py',
+        '--results',results,'--out',destination,here=work)
+    for file in ('record_order.py', 'stress_channels.py', 'path_competition.py'):
+        run(sys.executable,'-B',root/'Code/comparisons'/file,
+            '--results',results,'--out',destination,here=work)
 def verify():
     from response import rows
     from evidence import validate

@@ -16,7 +16,7 @@ for z=1:numel(items)
     delete(findall(f,'Tag','PanelKey'));
     paper=f.PaperSize;f.PaperPosition=[0 0 paper];
     ax=orderedAxes(f);n=numel(ax);assert(ismember(n,[4 6]));
-    special=ismember(string(name),["Figure_3","Figure_4","Figure_9","Figure_10","Figure_11"]) || (startsWith(name,'Figure_S') && str2double(extractAfter(name,'Figure_S'))>=11);
+    special=ismember(string(name),["Figure_3","Figure_4","Figure_5","Figure_7","Figure_8"]) || (startsWith(name,'Figure_S') && ismember(str2double(extractAfter(name,'Figure_S')),11:27));
     if ~special,for k=1:n, padMarkers(ax(k),name,k);end,end
     before=values(ax); r=struct('name',name,'paper',paper,'dataObjects',size(before,1));
     L=cell(1,n); P=zeros(n,4); B=zeros(n,4);
@@ -31,9 +31,9 @@ for z=1:numel(items)
         if strcmp(name,'Figure_S11') && k==3
             p(1)=1.73+4*2.54/72;a.Position=p;
         end
-        if ~special && ~ismember(string(name),["Figure_4","Figure_S5","Figure_14"])
+        if ~special && ~ismember(string(name),["Figure_4","Figure_S5","Figure_S29"])
             roof=paper(2)*(1-floor((k-1)/2)/(n/2));
-            gap=.95; if strcmp(name,'Figure_10') && k>2,gap=1.43;end
+            gap=.95; if strcmp(name,'Figure_7') && k>2,gap=1.43;end
             p(4)=max(p(4),roof-p(2)-gap);a.Position=p;
         end
         if strcmp(name,'Figure_S1')
@@ -46,7 +46,7 @@ for z=1:numel(items)
         l=L{k};l.Visible='off';l.Units='centimeters';l.FontSize=9;
         labels=string(l.String);
         labels(labels=="Best one")="Best per report";
-        if strcmp(name,'Figure_7'),labels(labels=="Open")="Unresolved";end
+        if strcmp(name,'Figure_S31'),labels(labels=="Open")="Unresolved";end
         l.String=cellstr(labels);
         l.FontName='Times New Roman';l.Box='off';l.Color='none';
         l.ItemTokenSize=[14,8];
@@ -54,9 +54,9 @@ for z=1:numel(items)
             l.Title.FontName='Times New Roman';l.Title.FontSize=9;l.Title.FontWeight='bold';
         end
         if strcmp(name,'Figure_S1')&&k==2,l.ItemTokenSize=[11 8];end
-        if strcmp(name,'Figure_8')&&k==4,l.ItemTokenSize=[12 8];end
-        if strcmp(name,'Figure_13')&&k==1,l.ItemTokenSize=[13 8];end
-        if strcmp(name,'Figure_14')&&k==2,l.ItemTokenSize=[12 8];end
+        if strcmp(name,'Figure_S32')&&k==4,l.ItemTokenSize=[12 8];end
+        if strcmp(name,'Figure_S28')&&k==1,l.ItemTokenSize=[13 8];end
+        if strcmp(name,'Figure_S29')&&k==2,l.ItemTokenSize=[12 8];end
         l.AutoUpdate='off';
     end
     t=findall(f,'Type','textboxshape');count=0;
@@ -167,11 +167,11 @@ if strcmp(name,'Figure_S10')
         x.Color=c;x.MarkerEdgeColor=c;x.Marker=mark;x.LineStyle=style;
         sizes=[6.4 4.7 3.1];x.MarkerSize=sizes(j);x.MarkerFaceColor='none';
     end
-elseif strcmp(name,'Figure_6')&&k==1
+elseif strcmp(name,'Figure_11')&&k==1
     h=a.Legend.PlotChildren;
     set(h(1),'Color',blue,'MarkerEdgeColor',blue,'MarkerFaceColor',blue,'Marker','o','MarkerSize',3.9,'LineStyle','-');
     set(h(2),'Color',grey,'MarkerEdgeColor',grey,'MarkerFaceColor','w','Marker','d','MarkerSize',4.45,'LineStyle','--');
-elseif strcmp(name,'Figure_15')&&k==2
+elseif strcmp(name,'Figure_S30')&&k==2
     h=a.Legend.PlotChildren;
     set(h(1),'Color',grey,'MarkerEdgeColor',grey,'Marker','o','LineStyle','-');
     set(h(2),'Marker','^','LineStyle',':');
@@ -190,10 +190,10 @@ elseif strcmp(name,'Figure_S8') && k<3
 elseif strcmp(name,'Figure_S6')&&ismember(k,[1 2 4])
     h=a.Legend.PlotChildren;
     h(1).MarkerSize=5.45;h(2).MarkerSize=3.1;h(2).MarkerFaceColor='none';
-elseif strcmp(name,'Figure_9')&&k==3
+elseif strcmp(name,'Figure_5')&&k==3
     h=a.Legend.PlotChildren;
     h(2).MarkerSize=5.3;h(3).MarkerSize=3.25;h(3).MarkerFaceColor='none';
-elseif strcmp(name,'Figure_10')&&k>1
+elseif strcmp(name,'Figure_7')&&k>1
     if k>2&&max(abs(a.Legend.PlotChildren(1).Color-blue))<1e-6,return,end
     if k==2,old=[grey;purple];new=[blue;orange];else,old=[green;purple];new=[blue;green];end
     for j=1:numel(a.Children)
@@ -216,23 +216,23 @@ if ismember(string(name),["Figure_S8","Figure_S4"]),order=[1 2 3];end
 if strcmp(name,'Figure_S8'),order=[3 1 2];end
 id=string(name)+"_"+string(k);
 
-if ismember(id,["Figure_7_3","Figure_9_3","Figure_10_4","Figure_14_3","Figure_S7_1","Figure_S7_2"]),order=[2 3 1];end
+if ismember(id,["Figure_S31_3","Figure_5_3","Figure_7_4","Figure_S29_3","Figure_S7_1","Figure_S7_2"]),order=[2 3 1];end
 pad=[.16 .14];edge=.099;
-if ismember(id,["Figure_3_1","Figure_13_1","Figure_14_2","Figure_S1_1","Figure_S1_2","Figure_S1_3","Figure_S1_4"]),pad=[.09 .08];edge=.063;end
+if ismember(id,["Figure_3_1","Figure_S28_1","Figure_S29_2","Figure_S1_1","Figure_S1_2","Figure_S1_3","Figure_S1_4"]),pad=[.09 .08];edge=.063;end
 xy=[1 1;0 1;1 0;0 0;.5 1;.5 0;1 .5;0 .5;.5 .5;.25 1;.75 1;.25 0;.75 0];
 if id=="Figure_3_1",xy=[.5 .046;.5 0;xy];order=[1 2 3];end
-if ismember(id,["Figure_13_1","Figure_14_2","Figure_S1_1","Figure_S1_2","Figure_S1_3","Figure_S1_4"]),xy=[.5 1;xy];order=[1 3 2];end
+if ismember(id,["Figure_S28_1","Figure_S29_2","Figure_S1_1","Figure_S1_2","Figure_S1_3","Figure_S1_4"]),xy=[.5 1;xy];order=[1 3 2];end
 if ismember(id,["Figure_S1_1","Figure_S1_3","Figure_S1_4"]),xy=[.5 .91;xy];end
 if id=="Figure_S1_2",order=[3 2 1];end
-if id=="Figure_6_3",xy=[1 0;xy];end
+if id=="Figure_11_3",xy=[1 0;xy];end
 if id=="Figure_S5_5",xy=[.5 .5;xy];end
 if id=="Figure_4_5",xy=[1 .79;1 .68;xy];end
 if id=="Figure_4_6",xy=[1 1;xy];end
-if id=="Figure_14_1",xy=[.5 .5;xy];end
-if id=="Figure_10_1",xy=[0 0;1 .78;xy];end
-if id=="Figure_10_3",xy=[.34 .71;.20 .72;xy];end
-if id=="Figure_14_3",xy=[.45 .46;.45 .30;xy];end
-if id=="Figure_13_2",xy=[.5 1;xy];end
+if id=="Figure_S29_1",xy=[.5 .5;xy];end
+if id=="Figure_7_1",xy=[0 0;1 .78;xy];end
+if id=="Figure_7_3",xy=[.34 .71;.20 .72;xy];end
+if id=="Figure_S29_3",xy=[.45 .46;.45 .30;xy];end
+if id=="Figure_S28_2",xy=[.5 1;xy];end
 
 if strcmp(name,'Figure_S10'),xy=[0 1;xy];end
 if strcmp(name,'Figure_S8'),xy=[.5 1;xy];end
@@ -269,10 +269,10 @@ old=a.Legend;
 if ~isempty(old), base=old.PlotChildren(:);else, base=gobjects(0);end
 h=a.Children; pos=a.Position; keys={}; obj=gobjects(0);
 switch id
-    case "Figure_7_3"
+    case "Figure_S31_3"
         obj=[base(1:3);h(1)];keys={'DNV normal','DNV sector','IIW sector','10% gain'};
         assert(h(1).Value==10);h(1).LineWidth=1.1;
-    case "Figure_6_4"
+    case "Figure_11_4"
         obj=base;keys={'Normal','Sector','10% gain'};
     case {"Figure_4_1","Figure_4_3","Figure_4_4"}
         a.XLabel.String=strrep(strrep(a.XLabel.String,'(deg)','(°)'),'Main bolt azimuth','Main-bolt azimuth');
@@ -282,18 +282,18 @@ switch id
     case "Figure_4_6"
         assert(isequal([h(5:-2:1).XData],1:3));
         obj=h(5:-2:1);keys={'Main','Side','Weld'};
-    case "Figure_6_1"
+    case "Figure_11_1"
         obj=base;keys={'Prior','Future'};
-    case "Figure_6_3"
+    case "Figure_11_3"
         obj=base;keys={'Retained','Side bolts','Weld toes'};
-    case "Figure_7_4"
+    case "Figure_S31_4"
         assert(h(1).Value==1);h(1).LineWidth=1.05;h(1).LineStyle=':';
-    case "Figure_9_3"
+    case "Figure_5_3"
         obj=[base(1:3);h(1)];keys={'Prior','Adjusted','Joint count','Unit damage'};
         assert(h(1).Value==0);h(1).LineWidth=1.1;
-    case "Figure_10_1"
+    case "Figure_7_1"
         obj=base;keys={'W3','F1','Ratio 1.10'};
-    case "Figure_13_1"
+    case "Figure_S28_1"
         obj=base;keys={'All 24','Target only','Best per report'};
     case "Figure_S2_1"
         obj=base;keys={'AB','BA','±0.5','±3'};
@@ -314,22 +314,22 @@ switch id
         obj=base;keys={'All details','No weld toes','No side bolts','Main bolts only'};
     case {"Figure_S10_1","Figure_S10_2","Figure_S10_3","Figure_S10_4"}
         obj=base;keys={'All 24','Best per report','Target only'};
-    case "Figure_10_4"
+    case "Figure_7_4"
         assert(strcmp(h(4).Marker,'o')&&strcmp(h(2).Marker,'square'));
         obj=h([5 3 4 2 1]);keys={'Normal','Sector','Normal cap','Sector cap','10% gain'};
-    case "Figure_13_2"
+    case "Figure_S28_2"
         assert(strcmp(h(3).Marker,'o')&&strcmp(h(2).Marker,'x'));
         obj=h([3 2]);keys={'Certified','Not certified'};
         h(3).MarkerSize=3.25;h(2).MarkerSize=3.6;h(2).LineWidth=.85;
-    case "Figure_13_3"
+    case "Figure_S28_3"
         obj=h(1);keys={'W225 to U'};
-    case "Figure_13_4"
+    case "Figure_S28_4"
         obj=h(1);keys={'L1 to L1'};
-    case "Figure_14_2"
+    case "Figure_S29_2"
         assert(all(h(3).XData==h(3).XData(1))&&strcmp(h(3).LineStyle,':'));
         obj=h([5 4 3]);keys={'Unknown','Reported','Threshold'};
         h(2).Position(1)=10.95;h(2).Position(2)=6.12;
-    case "Figure_14_3"
+    case "Figure_S29_3"
         assert(strcmp(h(16).Marker,'diamond')&&strcmp(h(14).Marker,'o')&&all(h(1).XData==10));
         obj=h([16 14 1]);keys={'All seven','One omitted','10% gain'};
     case "Figure_S1_2"
@@ -361,7 +361,7 @@ for ix=1:numel(ref)
         c.Color=[91 105 120]/255;
     end
 end
-if ismember(id,["Figure_14_3","Figure_14_4"])
+if ismember(id,["Figure_S29_3","Figure_S29_4"])
     h(1).Color=[74 90 110]/255;h(1).LineWidth=1.05;
 end
 if ~isempty(keys)
@@ -382,7 +382,7 @@ q=findobj(a,'Type','rectangle');assert(numel(q)==9);
 cl=vertcat(q.FaceColor);
 texts=findobj(a,'Type','text');nums=str2double(string({texts.String}));
 [~,ii]=max(sum(cl,2));[~,jj]=min(sum(cl,2));light=cl(ii,:);dark=cl(jj,:);
-if strcmp(name,'Figure_15')
+if strcmp(name,'Figure_S30')
     label='Horizon ratio (log scale)';lo='1';hi=sprintf('%.4f',max(nums));sep=3.73;endspace=1.26;
 else
     label='Guaranteed cases';lo='0';hi=sprintf('%d',max(nums));sep=3.1;endspace=.65;
@@ -411,7 +411,7 @@ switch id
     str='From H to R+';keyText(f,[p(1)+p(3)-2.8 p(2)+p(4)-.62 2.6 .48],str,'right');
  case "Figure_4_6"
     str='Equal ranges';keyText(f,[p(1)+p(3)*.50-1.17 p(2)+p(4)/2+.055 2.34 .45],str,'center');
- case "Figure_14_4"
+ case "Figure_S29_4"
     str='10% gain';keyText(f,[p(1)+p(3)-2.19 p(2)+p(4)*10.5/11.9+.035 2.05 .46],str,'right');
  case "Figure_S2_4"
     str='Open symbols below resolution';
@@ -422,7 +422,7 @@ switch id
     for j=1:2
         keyText(f,[p(1)+p(3)*(j-.5)/2-.74 p(2)+.47 1.48 .45],['Cycle ' num2str(j)],'center');
     end
- case {"Figure_15_4","Figure_S6_3"}
+ case {"Figure_S30_4","Figure_S6_3"}
     strip(f,a,name,p);str='colour scale';
 end
 end
@@ -432,36 +432,36 @@ id=string(name)+"_"+string(k);x=a.XLim;y=a.YLim;
 switch id
     case "Figure_3_1"
         y=[155 700];a.YTick=200:100:700;
-    case "Figure_14_2"
+    case "Figure_S29_2"
         y=[.5 7.92];
     case {"Figure_S1_1","Figure_S1_2","Figure_S1_3","Figure_S1_4"}
         y=[.45 10.06];
     case "Figure_4_3"
         y=[-12 318];
-    case "Figure_6_1"
+    case "Figure_11_1"
         y=[-.035 1.06];
-    case {"Figure_7_1","Figure_7_2","Figure_7_3","Figure_S6_1","Figure_S6_2","Figure_S6_4","Figure_S7_4","Figure_S9_1","Figure_S9_2","Figure_S9_3","Figure_S9_4"}
+    case {"Figure_S31_1","Figure_S31_2","Figure_S31_3","Figure_S6_1","Figure_S6_2","Figure_S6_4","Figure_S7_4","Figure_S9_1","Figure_S9_2","Figure_S9_3","Figure_S9_4"}
         x=[-5 200];y=[-.04*y(2) y(2)];
         if id=="Figure_S6_1",y=[-.35 9.35];end
-    case "Figure_7_4"
+    case "Figure_S31_4"
         y=[.76 39];
-    case "Figure_8_1"
+    case "Figure_S32_1"
         y=[.0048 10];
-    case "Figure_8_2"
+    case "Figure_S32_2"
         x=[-5 200];y=[1 1800];
-    case "Figure_8_3"
+    case "Figure_S32_3"
         x=[-1.2 51.2];
-    case "Figure_8_4"
+    case "Figure_S32_4"
         x=[-5 200];y=[-.13 3.20];
-    case "Figure_9_2"
+    case "Figure_5_2"
         y=[4e-25 1];
-    case "Figure_9_3"
+    case "Figure_5_3"
         x=[2 12.25];
-    case "Figure_9_4"
+    case "Figure_5_4"
         y=[-6 150];
-    case "Figure_13_1"
+    case "Figure_S28_1"
         y=[.985 1.492];a.YTick=1:.1:1.4;a.YMinorTick='off';
-    case "Figure_15_1"
+    case "Figure_S30_1"
         y=[-12 319];
     case "Figure_S4_1"
         y=[-.38 11.6];

@@ -149,12 +149,16 @@ if __name__=='__main__':
     loc=Path(sys.argv[1])
     prepare(loc)
     if (loc/'Figure_S16.pdf').is_file():
+        from draw_balance import output as balance
+        balance(loc)
         from draw_windows import output as windows
         windows(loc)
         from draw_timing import output as timing
         timing(loc)
         from draw_support import output as support
         support(loc)
+        from draw_order import output as order
+        order(loc)
     if (loc/'Figure_S24.pdf').is_file():
         from weld_bounds import output
         output(loc.parent/'Weld_response.csv')

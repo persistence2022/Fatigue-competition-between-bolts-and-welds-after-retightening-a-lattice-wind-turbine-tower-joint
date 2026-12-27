@@ -106,14 +106,16 @@ class Plot:
             yy = y(val)
             self.line(left, yy, right, yy, GRID, 0.58, (0.8, 1.4))
             self.line(left-3.6, yy, left, yy)
-            self.label(left-6, yy, f'{val:.3f}' if index in (3, 5) else f'{val:g}', 'right')
+            self.label(left-6, yy, f'{100*(val-1):.1f}'.replace('-', '−') if index in (3, 5) else f'{val:g}', 'right')
         for val, name in zip(xticks, xlabels):
             self.line(x(val), bottom, x(val), bottom+4)
-            self.label(x(val), bottom+11.7, name)
+            parts = str(name).split('\n')
+            for line, content in enumerate(parts):
+                self.label(x(val), bottom+11.5+line*9., content)
         self.line(left, top, left, bottom)
         self.line(left, bottom, right, bottom)
-        self.label(0.5*(left+right), bottom+24.5, xlabel)
-        self.label(left-(40 if index in (3, 5) else 34), 0.5*(top+bottom), ylabel, angle=90)
+        self.label(0.5*(left+right), bottom+(31 if index in (2,3) else 24.5), xlabel)
+        self.label(left-34, 0.5*(top+bottom), ylabel, angle=90)
         return left, top, x, y
 
     def interval(self, xx, y, limits, symbol, colour, solid, cap=2.6, size=2.1):
@@ -153,22 +155,22 @@ class Plot:
         self.line(left, y(1.), left+193, y(1.), GREY, 1., DOTTED)
         key(left+9, top-11, 'Normal', 'o', BLUE, False)
         key(left+71, top-11, 'Sector', 's', GREEN, False)
-        self.legend(left+136, top-11, [('Unity','dots',GREY,False)])
+        self.legend(left+136, top-11, [('Parity','dots',GREY,False)])
         for n in range(44504, 44522):
             for view, dx, marker, col, fill in [('normal', -.21, 'o', BLUE, False),
                                                  ('sector', .21, 's', GREEN, False)]:
                 self.interval(x(n+dx), y, bounds(0, view, n), marker, col, fill, cap=1.45, size=1.55)
-        labels = ['Base', '3 passes', 'Mesh', 'Slip', 'Count', 'Fraction']
+        labels = ['Base', '3 passes', 'Mesh', 'Slip', 'Same\ncount', 'Equal\nfraction']
         trials = (list(range(6)), labels, (-.56, 5.56))
         for i, view in enumerate(['normal', 'sector'], start=2):
             ticks, span = ([1., 1.1, 1.2, 1.3], (.963, 1.345)) if i == 2 else (
                 [.997, .998, .999, 1.], (.9967, 1.00035))
-            left, top, x, y = self.plot(i, *trials, ticks, span, 'DLC 2.4a history',
-                                        'Life ratio R/H ('+view+')')
+            left, top, x, y = self.plot(i, *trials, ticks, span, 'Response and prior exposure',
+                                        'Life ratio R/H (normal)' if i == 2 else 'Life change, sector (%)')
             self.line(left, y(1.), left+193, y(1.), GREY, 1., DOTTED)
             key(left+9, top-11, 'Window', 'o', BLUE, False)
             key(left+71, top-11, 'Cyclic', '^', PURPLE, True)
-            self.legend(left+136, top-11, [('Unity','dots',GREY,False)])
+            self.legend(left+136, top-11, [('Parity','dots',GREY,False)])
             for j in range(len(cases)):
                 for count, dx, marker, col, fill in [('window', -.15, 'o', BLUE, False),
                                                         ('cyclic', .15, '^', PURPLE, True)]:
@@ -192,11 +194,11 @@ class Plot:
                 ticks, span = ([.997, .998, .999, 1.], (.9967, 1.00038))
                 fn = log
                 title = 'Weld half-width (degrees, log scale)'
-            left, top, x, y = self.plot(i, *axis, ticks, span, title, 'Life ratio R/H')
+            left, top, x, y = self.plot(i, *axis, ticks, span, title, 'Life ratio R/H' if i == 4 else 'Life change (%)')
             self.line(left, y(1.), left+193, y(1.), GREY, 1., DOTTED)
             key(left+9, top-11, 'Window', 'o', BLUE, False)
             key(left+71, top-11, 'Cyclic', '^', PURPLE, True)
-            self.legend(left+136, top-11, [('Unity','dots',GREY,False)])
+            self.legend(left+136, top-11, [('Parity','dots',GREY,False)])
             for a in widths:
                 for count, dx, marker, col, fill in [('window', -2.68, 'o', BLUE, False),
                                                      ('cyclic', 2.68, '^', PURPLE, True)]:
@@ -297,7 +299,7 @@ def make_emf(svg, target):
 
 def output(destination):
     destination.mkdir(exist_ok=True, parents=True)
-    base = destination / 'Figure_12'
+    base = destination / 'Figure_9'
     with pymupdf.open(stream=Plot().draw(), filetype='pdf') as doc:
         doc.set_metadata({})
         doc.save(base.with_suffix('.pdf'), garbage=4, deflate=True)

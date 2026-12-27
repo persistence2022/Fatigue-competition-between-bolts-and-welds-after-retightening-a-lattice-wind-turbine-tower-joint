@@ -308,7 +308,7 @@ def make_emf(svg, target):
 
 def output(destination):
     destination.mkdir(exist_ok=True, parents=True)
-    base = destination / 'Figure_11'
+    base = destination / 'Figure_8'
     with pymupdf.open(stream=Plot().draw(), filetype='pdf') as doc:
         doc.set_metadata({})
         doc.save(base.with_suffix('.pdf'), garbage=4, deflate=True)

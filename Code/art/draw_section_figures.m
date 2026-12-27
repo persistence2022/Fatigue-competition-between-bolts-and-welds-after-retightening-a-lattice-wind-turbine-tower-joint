@@ -27,7 +27,7 @@ for k=1:2
  if k==1,series(ax,s.phi,100*(s.gain-1),c.b,'-','o',600);else,series(ax,s.phi,100*(s.gain-1),c.t,'--','s',600);end
 end
 yline(ax,10,':','Color',c.g,'LineWidth',1.2);leg(ax,{'Normal','Sector','Target'})
-angular(ax,'Registration shift (°)','Gain (%)');ylim(ax,[-3 50]);ship(f,dest,'Figure_6');
+angular(ax,'Registration shift (°)','Gain (%)');ylim(ax,[-3 50]);ship(f,dest,'Figure_11');
 end
 function c=palette
 c.b=[0 114 178]/255;c.o=[213 94 0]/255;c.t=[0 134 107]/255;c.p=[120 81 169]/255;c.g=[89 102 117]/255;c.k=[27 48 65]/255;

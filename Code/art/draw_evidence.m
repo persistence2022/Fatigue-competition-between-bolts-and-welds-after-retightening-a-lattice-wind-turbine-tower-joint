@@ -260,7 +260,7 @@ for j=1:2
 end
 set(a,'XLim',[.51 4.49],'XTick',1:4,'XTickLabel',{'44,557','44,558','44,559','44,560'},'YLim',[-.05 1.14],'YTick',0:.25:1.01);
 label(a,'Prior blocks on modified mesh','Retightened / held horizon')
-key(a,[hs;h],{'Normal','Sector','Equal life'});ship(f,folder,'9')
+key(a,[hs;h],{'Normal','Sector','Equal life'});ship(f,folder,'5')
 f=sheet;a=frame(f,1);
 T=get('populations/critical_limits');T=T(T.arm=="R",:);names=["W3","F1"];cols=[c.b;c.g];
 for j=1:2
@@ -300,7 +300,7 @@ end
 h=ref(a,10);set(a,'XLim',[-.5 41],'XTick',0:10:40,'YLim',[-6 155])
 label(a,'Prior damage removed from bolt 04 (ppm)','Gain over retightening (%)');
 key(a,[hs;sz;h],{'Normal','Sector','Normal cap','Sector cap','10% gain'})
-ship(f,folder,'10')
+ship(f,folder,'7')
 end
 
 function accuracy(get,folder,c)

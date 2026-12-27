@@ -26,7 +26,7 @@ a=frame(f,4);
 for j=1:3
  t=B(B.weld==arms(j)&B.tau==C.tau,:);series(a,t.radius,100*(t.guaranteed-t.possible),col(j,:),st{j},mk{j},8);
 end
-xlabel(a,'Angular half-width (°)');ylabel(a,'Unresolved width (% of limit)');set(a,'XTick',0:45:180);leg(a,tags);ship(f,dest,'Figure_8')
+xlabel(a,'Angular half-width (°)');ylabel(a,'Unresolved width (% of limit)');set(a,'XTick',0:45:180);leg(a,tags);ship(f,dest,'Figure_S32')
 f=sheet;
 for i=1:2
  a=frame(f,i);
@@ -48,7 +48,7 @@ names=["W3","EC3"];cp=[c.b;c.g];for j=1:2
  q=t(t.bolt==names(j)&t.x>0,:);h=(1-q.x).*q.n./q.x;
  series(a,q.x,q.keep0./h,cp(j,:),st{j},mk{j},1)
 end
-yline(a,1,':','Color',c.g);set(a,'YScale','log','XLim',[.22 1.015]);xlabel(a,'Prior exposure fraction');ylabel(a,'Redistributed / unchanged');leg(a,{'W3','EC3','Parity'});ship(f,dest,'Figure_7')
+yline(a,1,':','Color',c.g);set(a,'YScale','log','XLim',[.22 1.015]);xlabel(a,'Prior exposure fraction');ylabel(a,'Redistributed / unchanged');leg(a,{'W3','EC3','Parity'});ship(f,dest,'Figure_S31')
 f=sheet;
 for i=1:2
  a=frame(f,i);sz=[43500 44000];t=Y(Y.weld=="DNV_normal"&Y.n==sz(i),:);eps=[0 .05 .10];cs=[c.b;c.p;c.o];
