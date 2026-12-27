@@ -1,6 +1,6 @@
 # Bolt retightening can shorten the predicted fatigue life of a lattice wind turbine tower joint
 
-The comparison in Figures 4–9 starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
+The comparison in Figures 4–9 starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields under diagnostic bending, with no intervening adjustment. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
 
 ## Contents
 
@@ -20,7 +20,7 @@ python -m pip install -r requirements.txt
 python -B run_study.py --stage verify --work ../Checks
 ~~~
 
-The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the fixed weld projections, the 342-record damage bounds, the weight permutations and the main-bolt comparison across an intervention. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
+The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the fixed weld projections, the 342-record damage bounds, the weight permutations, the main-bolt comparison across an intervention, the conditional effect of orthogonal bending and the controls for zero prior damage, stress transfer and variable weights. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
 
 ~~~text
 python -B run_study.py --stage all --work ../Calculation
@@ -30,7 +30,7 @@ The principal calculations are deterministic. Auxiliary numerical tests initiali
 
 ## Reading the main comparisons
 
-For Eq. (2), use the rows for a full charge in `Derived/comparisons/probe_balance.csv`. For Figure 6, the other rows vary the initial charge and `Derived/sensitivity/thread_joint.csv` varies the thread classes. For Figure 9, the scale in `Derived/comparisons/timing.csv` distinguishes a change of response at a fixed prior from a change of both histories. For Tables 4 and 5, use `record_caps.csv` and `allocation_extrema.csv` in `Derived/comparisons`. For Table S11 use `regional_bounds.csv`. For Table S12 combine `timing.csv` and `projected_actions.csv`. For Eq. (10) and Table S13, use `path_competition.csv` and `partial_mixture.csv`. The [data guide](Data_guide.md) gives the selections and rounding rules. The two bolt columns refer to upper bounds per fibre. The weld denominator is a lower bound for one station. The calculation uses no retightened full-record fit.
+For Eq. (2), use the rows for a full charge in `Derived/comparisons/probe_balance.csv`. For Figure 6, the other rows vary the initial charge and `Derived/sensitivity/thread_joint.csv` varies the thread classes. For Figure 9, the scale in `Derived/comparisons/timing.csv` distinguishes a change of response at a fixed prior from a change of both histories. For Tables 4 and 5, use `record_caps.csv` and `allocation_extrema.csv` in `Derived/comparisons`. For Table S11 use `regional_bounds.csv`. For Table S12 combine `timing.csv` and `projected_actions.csv`. For Eq. (10) and Table S13, use `path_competition.csv` and `partial_mixture.csv`. For Table S14 use `bending_totals.csv` and `occurrence_intervals.csv`. The comparison at zero prior damage is in `zero_prior.csv`. The [data guide](Data_guide.md) gives the selections and rounding rules. The two bolt columns refer to upper bounds per fibre. The weld denominator is a lower bound for one station. The calculation uses no retightened full-record fit.
 
 ## Running stages separately
 
@@ -84,6 +84,8 @@ python -B Code/comparisons/exposure_conditions.py --results Derived --out ../Com
 python -B Code/comparisons/record_order.py --results Derived --out ../Comparisons
 python -B Code/comparisons/stress_channels.py --results Derived --out ../Comparisons
 python -B Code/comparisons/path_competition.py --results Derived --out ../Comparisons
+python -B Code/comparisons/orthogonal_bending.py --results Derived --out ../Comparisons
+python -B Code/comparisons/intervention_checks.py --results Derived --out ../Comparisons
 ~~~
 
 The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 10 and the graphical abstract accompany the article separately.
