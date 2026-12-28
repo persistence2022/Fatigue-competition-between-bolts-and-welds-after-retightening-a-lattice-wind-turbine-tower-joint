@@ -1,4 +1,4 @@
-# Bolt retightening can shorten the predicted fatigue life of a lattice wind turbine tower joint
+# Fatigue damage competition between bolts and welds following retightening of lattice wind turbine tower joints
 
 The comparison in Figures 4–9 starts at the same return state. One path keeps all pretension sections locked. The other retightens six bolts at the same external load. Clearing the prior damage of bolt 04 on each path gives two additional actions at unchanged stresses. A separate calculation screens virtual renewal across pairs of independently equilibrated preload fields under diagnostic bending, with no intervening adjustment. [Data definitions](Data_guide.md) specify the histories, variables, units and interpretation of each comparison. [Evidence index](Evidence.csv) maps the figures and tables to their numerical sources.
 
