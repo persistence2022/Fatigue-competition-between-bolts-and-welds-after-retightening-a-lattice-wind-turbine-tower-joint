@@ -180,7 +180,7 @@ def contrasts(results,destination):
     run(sys.executable,'-B',root/'Code/comparisons/exposure_conditions.py',
         '--results',results,'--out',destination,here=work)
     for file in ('record_order.py', 'stress_channels.py', 'path_competition.py',
-                 'orthogonal_bending.py', 'intervention_checks.py'):
+                 'orthogonal_bending.py', 'intervention_checks.py', 'fatigue_bounds.py'):
         run(sys.executable,'-B',root/'Code/comparisons'/file,
             '--results',results,'--out',destination,here=work)
 def verify():

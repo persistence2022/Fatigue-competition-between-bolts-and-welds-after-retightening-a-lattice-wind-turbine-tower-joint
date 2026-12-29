@@ -20,7 +20,7 @@ python -m pip install -r requirements.txt
 python -B run_study.py --stage verify --work ../Checks
 ~~~
 
-The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the fixed weld projections, the 342-record damage bounds, the weight permutations, the main-bolt comparison across an intervention, the conditional effect of orthogonal bending and the controls for zero prior damage, stress transfer and variable weights. This step uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
+The verification command reads the archived fields and checks the manifest, range identities, fixed-point rainflow sums, survival bounds, reading counts, load balance, record inequalities, mixtures, continuation lives and instrumented stud data. It recomputes the tables in `Derived/comparisons`, including the angular sweep on bolt 04, the bounds on continuous exposure intervals, the fixed weld projections, the 342-record damage bounds, the weight permutations, the main-bolt comparison across an intervention, the conditional effect of orthogonal bending and the controls for zero prior damage, stress transfer and variable weights. This step also enumerates bounded short histories and locates the loss of separation for the positive bending allowance in DLC 2.4a. It uses Python alone. To repeat the full postprocessing, use a separate writable directory and set `MATLAB_EXECUTABLE` to the full path of MATLAB if it is absent from PATH.
 
 ~~~text
 python -B run_study.py --stage all --work ../Calculation
@@ -30,7 +30,7 @@ The principal calculations are deterministic. Auxiliary numerical tests initiali
 
 ## Reading the main comparisons
 
-For Eq. (2), use the rows for a full charge in `Derived/comparisons/probe_balance.csv`. For Figure 6, the other rows vary the initial charge and `Derived/sensitivity/thread_joint.csv` varies the thread classes. For Figure 9, the scale in `Derived/comparisons/timing.csv` distinguishes a change of response at a fixed prior from a change of both histories. For Tables 4 and 5, use `record_caps.csv` and `allocation_extrema.csv` in `Derived/comparisons`. For Table S11 use `regional_bounds.csv`. For Table S12 combine `timing.csv` and `projected_actions.csv`. For Eq. (10) and Table S13, use `path_competition.csv` and `partial_mixture.csv`. For Table S14 use `bending_totals.csv` and `occurrence_intervals.csv`. The comparison at zero prior damage is in `zero_prior.csv`. The [data guide](Data_guide.md) gives the selections and rounding rules. The two bolt columns refer to upper bounds per fibre. The weld denominator is a lower bound for one station. The calculation uses no retightened full-record fit.
+For Eq. (2), use the rows for a full charge in `Derived/comparisons/probe_balance.csv`. For Figure 6, the other rows vary the initial charge and `Derived/sensitivity/thread_joint.csv` varies the thread classes. For Figure 9, the scale in `Derived/comparisons/timing.csv` distinguishes a change of response at a fixed prior from a change of both histories. For Table 2, use `mesh_alignment.csv` to compare fixed counts with fixed fractions of prior life. For Eq. (7) and Figure 10(a), use the endpoint histories in `threshold_example.csv`. The maximum at each threshold is exact. Figure 10(b) plots the bound through one intervention, with numerical brackets in `screen_crossing.csv`. For Tables 4 and 5, use `record_caps.csv` and `allocation_extrema.csv` in `Derived/comparisons`. For Table S11 use `regional_bounds.csv`. For Table S12 combine `timing.csv` and `projected_actions.csv`. For Eq. (10) and Table S13, use `path_competition.csv` and `partial_mixture.csv`. For Table S14 use `bending_totals.csv` and `occurrence_intervals.csv`. The comparison at zero prior damage is in `zero_prior.csv`. The [data guide](Data_guide.md) gives the selections and rounding rules. The two bolt columns refer to upper bounds per fibre. The weld denominator is a lower bound for one station. The calculation uses no retightened full-record fit.
 
 ## Running stages separately
 
@@ -63,12 +63,13 @@ python -m pip install -r requirements-figures.txt
 python -B run_study.py --stage figures --work ../Artwork
 ~~~
 
-The graphics stage produces EMF, PDF and SVG files for 41 quantitative figures in ../Artwork/Figures. The stage also saves MATLAB FIG files for 36 figures. These five commands draw Figures 6, 8, 9, 12 and S27 directly from the numerical tables in Python.
+The graphics stage produces EMF, PDF and SVG files for 42 quantitative figures in ../Artwork/Figures. The stage also saves MATLAB FIG files for 36 figures. These six commands draw Figures 6, 8, 9, 10, 12 and S27 directly from the numerical tables in Python.
 
 ~~~text
 python -B Code/art/draw_balance.py ../WindowFigure
 python -B Code/art/draw_windows.py ../WindowFigure
 python -B Code/art/draw_timing.py ../WindowFigure
+python -B Code/art/draw_uncertainty.py ../WindowFigure
 python -B Code/art/draw_order.py ../WindowFigure
 python -B Code/art/draw_support.py ../WindowFigure
 ~~~
@@ -86,9 +87,10 @@ python -B Code/comparisons/stress_channels.py --results Derived --out ../Compari
 python -B Code/comparisons/path_competition.py --results Derived --out ../Comparisons
 python -B Code/comparisons/orthogonal_bending.py --results Derived --out ../Comparisons
 python -B Code/comparisons/intervention_checks.py --results Derived --out ../Comparisons
+python -B Code/comparisons/fatigue_bounds.py --results Derived --out ../Comparisons
 ~~~
 
-The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and 10 and the graphical abstract accompany the article separately.
+The full graphics stage writes the stress contributions and the bound used in Figure S24(f) to `../Artwork/Weld_response.csv`. The figure entry point reads `Derived` in the research package. To draw from a fresh calculation, compare the tables, then use those tables in a separate copy with the same directory structure. The editable Microsoft PowerPoint sources for Figures 1, 2 and S33 and the graphical abstract accompany the article separately.
 
 ## Optional structural calculations
 

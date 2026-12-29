@@ -157,6 +157,8 @@ if __name__=='__main__':
         timing(loc)
         from draw_support import output as support
         support(loc)
+        from draw_uncertainty import output as uncertainty
+        uncertainty(loc)
         from draw_order import output as order
         order(loc)
     if (loc/'Figure_S24.pdf').is_file():

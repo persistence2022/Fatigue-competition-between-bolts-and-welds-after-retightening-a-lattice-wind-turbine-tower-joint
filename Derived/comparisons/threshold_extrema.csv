@@ -1,0 +1,10 @@
+﻿design,samples,histories,vertices,thresholds,comparisons,maxAbsoluteDifference
+factorial,4,6561,50625,9,59049,0.0
+sampled,2,40,140,9,360,0.0
+sampled,3,40,233,9,360,0.0
+sampled,4,40,396,9,360,0.0
+sampled,5,40,882,9,360,0.0
+sampled,6,40,1488,9,360,0.0
+sampled,7,40,3216,9,360,0.0
+sampled,8,40,5328,9,360,0.0
+sampled,9,40,8960,9,360,0.0
